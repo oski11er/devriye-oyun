@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /kesintisiz-izle
+    schedule:
+      interval: weekly

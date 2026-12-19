@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesintisiz İzle — Panel</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div class="brand"><img src="icons/icon128.png" alt="">Kesintisiz İzle</div>
+      <span class="muted" id="syncNote">Listem ve kaldığın yerler Chrome hesabınla senkronlanır</span>
+    </div>
+    <nav id="nav">
+      <a href="#devam">İzlemeye devam et</a>
+      <a href="#listem">Listem</a>
+      <a href="#diziler">Dizilerim</a>
+      <a href="#istatistik">İstatistik</a>
+      <a href="#ayarlar">Ayarlar</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-hosgeldin">
+    <div class="welcome">
+      <div>
+        <h1>Dizin yarıda kalmasın.</h1>
+        <p class="lead">Kesintisiz İzle kuruldu. Artık YouTube’da dizi ve film izlerken reklam sesi seni rahatsız etmeyecek, kaldığın yer kaybolmayacak ve reklam molaları küçük bir oyuna dönüşecek.</p>
+        <div class="steps">
+          <div class="step"><span>1</span><div><b>YouTube’da bir dizi aç</b><span class="muted">Oynatma listesinden izlersen bölümler, geri sayım ve takip özellikleri devreye girer.</span></div></div>
+          <div class="step"><span>2</span><div><b>Eklenti simgesine tıkla</b><span class="muted">Videoyu Listem’e ekle, diziyi takip et ya da uyku zamanlayıcıyı kur.</span></div></div>
+          <div class="step"><span>3</span><div><b>Reklam gelince rahatla</b><span class="muted">Ses kapanır, köşede Emojiden Film Bul açılır, reklam bitince diziniz kaldığı yerden sürer.</span></div></div>
+        </div>
+        <p class="mt20"><button class="pri" id="goStart">Paneli keşfet</button></p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="g"><div class="muted">🎬 Reklam molası · Yerli film</div><div class="e">📺📡🏔️</div><div class="o ok">Vizontele</div><div class="o">Eşkıya</div><div class="o">Ayla</div></div>
+        <span class="ad">Reklam · 0:12</span><div class="bar2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-devam">
+    <h1>İzlemeye devam et</h1>
+    <p class="lead">Yarım bıraktığın videolar, kaldığın saniyeden açılır.</p>
+    <div class="grid" id="contGrid"></div>
+  </section>
+
+  <section class="view" id="v-listem">
+    <h1>Listem</h1>
+    <p class="lead">Sonra izlemek için ayırdığın diziler ve videolar. Eklemek için eklenti simgesine tıkla ya da Alt+Shift+L kısayolunu kullan.</p>
+    <div class="grid" id="listGrid"></div>
+  </section>
+
+  <section class="view" id="v-diziler">
+    <h1>Dizilerim</h1>
+    <p class="lead">Takip ettiğin diziler sezon/bölüm görünümünde. Yeni bölüm eklendiğinde bildirim gönderilir.</p>
+    <div class="actions mb18"><button id="checkNow">Yeni bölümleri şimdi kontrol et</button><span class="muted" id="lastCheck"></span></div>
+    <div id="seriesList"></div>
+  </section>
+
+  <section class="view" id="v-istatistik">
+    <h1 id="statTitle">İzleme istatistiğin</h1>
+    <p class="lead">Son 7 gün, reklam molası oyunu ve kazandığın rozetler.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="box"><h2>Son 7 gün</h2><div class="days" id="days"></div></div>
+      <div class="box"><h2>Emojiden Film Bul</h2><div class="kpis m0" id="gameKpis"></div></div>
+    </div>
+    <div class="box mt20"><h2>Rozetler</h2><div class="badges" id="badges"></div></div>
+    <p class="mt20"><button class="pri" id="share">Haftalık özeti kopyala</button></p>
+  </section>
+
+  <section class="view set" id="v-ayarlar">
+    <h1>Ayarlar</h1>
+    <p class="lead">Her özellik tek tek açılıp kapatılabilir. Ayarlar diğer bilgisayarlarına da taşınır.</p>
+    <div class="box">
+      <h2>Reklam molası</h2>
+      <label class="switch"><span>Reklamda sesi kapat<small>Reklam bitince ses eski seviyesine döner. Reklam engellenmez.</small></span><input type="checkbox" data-k="muteAds"></label>
+      <label class="switch"><span>Emojiden Film Bul<small>Reklam süresince oynatıcının köşesinde mini oyun açılır.</small></span><input type="checkbox" data-k="adGame"></label>
+      <label class="switch"><span>“Reklamı atla”ya otomatik bas<small>Buton YouTube tarafından gösterildiğinde basar; reklamı hızlandırmaz veya gizlemez.</small></span><input type="checkbox" data-k="autoSkip"></label>
+    </div>
+    <div class="box">
+      <h2>İzleme</h2>
+      <label class="switch"><span>“Devam ediyor musunuz?” uyarısını kapat<small>Uzun izlemelerde video durmaz.</small></span><input type="checkbox" data-k="autoContinue"></label>
+      <div class="field"><span>Kaldığın yerden devam<small>Daha önce yarım bıraktığın bir videoyu açtığında</small></span>
+        <select id="resume"><option value="ask">Sor</option><option value="auto">Otomatik devam et</option><option value="off">Kapalı</option></select></div>
+      <label class="switch"><span>Sonraki bölüm geri sayımı<small>Oynatma listesinde bölüm sonunda geri sayım kartı gösterir.</small></span><input type="checkbox" data-k="nextCountdown"></label>
+      <div class="field"><span>Geri sayım süresi</span>
+        <select id="countdownSec"><option value="5">5 sn</option><option value="10">10 sn</option><option value="15">15 sn</option><option value="20">20 sn</option></select></div>
+    </div>
+    <div class="box">
+      <h2>Bildirim ve istatistik</h2>
+      <label class="switch"><span>Yeni bölüm bildirimi<small>Takip ettiğin diziler saatte bir kontrol edilir.</small></span><input type="checkbox" data-k="notify"></label>
+      <label class="switch"><span>İzleme istatistiği<small>Veriler yalnızca bu bilgisayarda tutulur.</small></span><input type="checkbox" data-k="stats"></label>
+    </div>
+    <div class="box">
+      <h2>Kısayollar</h2>
+      <div class="field"><span>Videoyu Listem’e ekle</span><b>Alt+Shift+L</b></div>
+      <div class="field"><span>Bu bölüm bitince durdur</span><b>Alt+Shift+S</b></div>
+      <p class="muted note">Kısayolları değiştirmek için adres çubuğuna chrome://extensions/shortcuts yaz.</p>
+    </div>
+    <div class="box">
+      <h2>Veriler</h2>
+      <p class="muted mt0">Tüm veriler senin tarayıcında ve Chrome hesabında durur, hiçbir sunucuya gönderilmez. Dışa aktarılan dosya izleme geçmişini içerir; kimseyle paylaşma.</p>
+      <div class="actions"><button id="export">Verileri dışa aktar (.json)</button><button class="danger" id="wipe">Tüm verileri sil</button></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="src/storage.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

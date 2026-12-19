@@ -1,0 +1,29 @@
+name: Kesintisiz İzle — CodeQL
+
+on:
+  push:
+    branches: [main]
+    paths: ['kesintisiz-izle/**']
+  pull_request:
+    paths: ['kesintisiz-izle/**']
+  schedule:
+    - cron: '27 3 * * 1'
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript
+          queries: security-extended
+          config: |
+            paths:
+              - kesintisiz-izle/extension
+              - kesintisiz-izle/scripts
+      - uses: github/codeql-action/analyze@v3

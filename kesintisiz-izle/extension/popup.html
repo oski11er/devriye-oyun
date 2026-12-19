@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kesintisiz İzle</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icons/icon48.png" alt="">Kesintisiz İzle</div>
+  <button class="ghost" id="openDash">Panel ↗</button>
+</header>
+
+<section id="now">
+  <h2>Şu an</h2>
+  <div id="nowBody" class="muted">YouTube’da bir video açtığında buradan Listem’e ekleyebilir, diziyi takip edebilirsin.</div>
+  <div id="msg"></div>
+</section>
+
+<section>
+  <h2>Uyku zamanlayıcı</h2>
+  <div class="chips" id="sleepChips">
+    <button data-s="episode">Bölüm bitince</button>
+    <button data-s="15">15 dk</button>
+    <button data-s="30">30 dk</button>
+    <button data-s="60">60 dk</button>
+    <button data-s="off">Kapat</button>
+  </div>
+  <div id="sleepState">Kapalı</div>
+</section>
+
+<section>
+  <h2>Hızlı ayarlar</h2>
+  <label class="switch">Reklamda sesi kapat<input type="checkbox" data-k="muteAds"></label>
+  <label class="switch">Reklam molası oyunu<input type="checkbox" data-k="adGame"></label>
+  <label class="switch">“Reklamı atla”ya otomatik bas<input type="checkbox" data-k="autoSkip"></label>
+</section>
+
+<section class="cont" id="contSec" hidden>
+  <h2>İzlemeye devam et</h2>
+  <div id="cont"></div>
+</section>
+
+<script src="src/storage.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

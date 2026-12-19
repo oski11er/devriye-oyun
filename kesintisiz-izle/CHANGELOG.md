@@ -1,0 +1,28 @@
+# Değişiklik günlüğü
+
+## 1.1.0 — 2026-12-19
+
+### Güçlendirme (araştırmaya dayalı)
+- YouTube'un Kasım 2026'da test etmeye başladığı yeni "clean-player" reklam düzeni destekleniyor (`ytp-skip-ad-button--clean-player`); atla butonu sınıf parçasıyla eşleşiyor.
+- Reklam tespiti `ad-showing` sınıfına ek olarak `ad-interrupting` sınıfını da tanıyor.
+- "Reklamı atla" yalnızca oynatıcının içinde aranıyor; erişilebilirlik etiketiyle (Skip ad / Reklamı atla) yedek eşleşme eklendi.
+- "Devam ediyor musunuz?" için YouTube'un `yt-popup-opened` olayı dinleniyor, tepki süresi kısaldı.
+- YouTube RSS akışının ara sıra verdiği 404 hatalarına karşı liste başına üstel bekleme eklendi.
+
+### Güvenlik
+- Manifest'e sıkı içerik güvenliği politikası (CSP) eklendi; popup ve paneldeki tüm satır içi stiller ayrı dosyalara taşındı.
+- Content script'te `innerHTML` tamamen kaldırıldı; arayüz kapalı shadow root ve `adoptedStyleSheets` ile kuruluyor.
+- Tüm mesajlarda gönderici doğrulaması ve komut izin listesi.
+- Depodan okunan veriler şemaya göre süzülüyor; tüm URL'ler doğrulanmış kimliklerden üretiliyor.
+- Ağ isteklerinde zaman aşımı, boyut sınırı, çerezsiz istek ve yönlendirme reddi.
+- Kısayollar için hız sınırı; Listem en fazla 150 öğe.
+- Dışa aktarma ekranına gizlilik uyarısı.
+
+### Geliştirme
+- GitHub deposu yapısı: CI (doğrulama, lint, test, paket), etikete bağlı otomatik sürüm, CodeQL, Dependabot.
+- `scripts/validate.mjs`: manifest ve kaynak kod güvenlik denetimi.
+- Arka plan için yeni testler; toplam 40'tan fazla test.
+
+## 1.0.0 — 2026-12-19
+
+İlk sürüm: sessiz reklam, Emojiden Film Bul, otomatik atla (isteğe bağlı), "Devam ediyor musunuz?" kapatma, kaldığın yerden devam, sonraki bölüm geri sayımı, sezon/bölüm ekranı, Listem, uyku zamanlayıcı, yeni bölüm bildirimi, istatistik ve rozetler, bilgisayarlar arası senkron.
