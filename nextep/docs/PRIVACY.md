@@ -31,4 +31,4 @@ Panel → Ayarlar → **Tüm verileri sil** ile tüm verileri silebilirsiniz. Ek
 
 ## İletişim
 
-Sorularınız için: nextep1@gmail.com
+Sorularınız için: epnext1@gmail.com

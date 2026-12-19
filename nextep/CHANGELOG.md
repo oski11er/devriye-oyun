@@ -7,7 +7,7 @@
 - Yeni ikon: açık kırmızı zemin üzerinde "sonraki bölüm" simgesi.
 - **Açık kırmızı, sade arayüz:** popup, panel ve oynatıcı üstündeki kartlar açık temaya geçti; büyük, net butonlar.
 - Paneldeki üst boşluk hatası düzeltildi (başlıklar menüye yapışıyordu); istatistikte gün satırları artık kaymıyor.
-- İletişim: nextep1@gmail.com (gizlilik politikalarında ve web sitesinde).
+- İletişim: epnext1@gmail.com (gizlilik politikalarında ve web sitesinde).
 - Mağaza görselleri (4 dil × 5 ekran görüntüsü, 440×280 ve 1400×560 tanıtım görselleri) `docs/store/` klasöründe.
 
 ## 1.3.0 — 2026-12-19

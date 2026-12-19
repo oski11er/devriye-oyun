@@ -35,4 +35,4 @@ Dashboard → Settings → **Delete all data**. Uninstalling the extension also 
 
 ## Contact
 
-nextep1@gmail.com
+epnext1@gmail.com
