@@ -60,7 +60,7 @@ async function feedItems(listId) {
 // bu yüzden oynatma listesi sayfasındaki toplam video sayısını da kontrol ederiz.
 async function playlistCount(listId) {
   try {
-    const page = await getText('https://www.youtube.com/playlist?list=' + listId + '&hl=tr');
+    const page = await getText('https://www.youtube.com/playlist?list=' + listId + '&hl=en');
     const m = page.match(/"numVideosText":\{"runs":\[\{"text":"([\d.,]{1,9})"/) ||
               page.match(/"stats":\[\{"runs":\[\{"text":"([\d.,]{1,9})"/);
     const n = m ? parseInt(m[1].replace(/[.,]/g, ''), 10) : NaN;
@@ -101,11 +101,10 @@ async function checkNew(force) {
         } else {
           const fresh = items.filter(i => !known.includes(i.id));
           if (s.notify) {
-            fresh.slice(0, 3).forEach(i => notify('v|' + i.id + '|' + f.id, 'Yeni bölüm: ' + f.title, i.t));
+            fresh.slice(0, 3).forEach(i => notify('v|' + i.id + '|' + f.id, K.t('newEpTitle', f.title), i.t));
             const prev = typeof loc[keyC] === 'number' ? loc[keyC] : 0;
             if (!fresh.length && count && prev && count > prev) {
-              notify('p|' + f.id, 'Yeni bölüm: ' + f.title,
-                'Listeye ' + (count - prev) + ' yeni bölüm eklendi. Toplam ' + count + ' bölüm.');
+              notify('p|' + f.id, K.t('newEpTitle', f.title), K.t('newEpCount', count - prev, count));
             }
           }
           save[keyK] = [...new Set([...known, ...items.map(i => i.id)])].slice(-300);
@@ -179,11 +178,12 @@ function collectVideos(data) {
 async function findNext(title, channel) {
   const cur = K.parseEpisode(title);
   if (!cur) return null;
-  const q = cur.series + ' ' + (cur.season ? cur.season + '. sezon ' : '') + (cur.ep + 1) + '. bölüm';
+  // Sorgu, başlıktaki bölüm numarası bir artırılarak üretilir: dil ne olursa olsun aynı kalıp aranır.
+  const q = cur.query;
   if (nextCache.has(q)) return nextCache.get(q);
   let found = null;
   try {
-    const html = await getText('https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '&hl=tr&gl=TR');
+    const html = await getText('https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '&hl=' + K.lang());
     const start = html.indexOf('var ytInitialData = ');
     const end = start >= 0 ? html.indexOf(';</script>', start) : -1;
     if (start >= 0 && end > start) {

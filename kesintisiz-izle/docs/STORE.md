@@ -65,3 +65,101 @@ YouTube'da dizi ve film izleme deneyimini kesintisiz hâle getirmek: reklam sır
 - Ekran görüntüsü 1280×800: (1) reklam sırasında Emojiden Film Bul, (2) sonraki bölüm geri sayımı, (3) Dizilerim bölüm ekranı, (4) İstatistik ve rozetler, (5) popup ve Listem
 - Küçük tanıtım görseli 440×280
 - İkon 128×128: `icons/icon128.png`
+
+---
+
+# English (en) — store listing
+
+## Name
+Kesintisiz İzle — Series Assistant for YouTube
+
+## Summary
+Binge series on YouTube: muted ads with a mini game, resume where you left off, smart next episode, new-episode alerts.
+
+## Description
+
+Watching series and movies on YouTube? Kesintisiz İzle keeps your show going.
+
+🔇 MUTED ADS
+Sound turns off when an ad starts and comes back when it ends. Ads are not blocked, so creators still get paid.
+
+🎬 AD BREAK GAME: GUESS THE MOVIE FROM EMOJI
+While the ad plays, a small quiz opens in the corner: look at the emojis, pick the movie. 🚢🧊💔 = ? When the ad ends, the game closes and your show continues.
+
+⏭️ SMART NEXT EPISODE
+Watching "Episode 1"? When it ends you go straight to Episode 2 of the same series — not a random video. Works with titles like "Episode 12", "Season 2 Episode 5", "S01E05", "Capítulo 12", "Episódio 3" and more. Trailers and recaps are skipped.
+
+▶️ RESUME WHERE YOU LEFT OFF
+Reopen a video and continue from the exact second you stopped.
+
+📺 MY SERIES, 📌 MY LIST, 🔔 NEW EPISODE ALERTS
+Follow series, see watched / in-progress / new episodes, save things for later and get notified about new episodes.
+
+📊 STATS AND BADGES · 💻 SYNC ACROSS YOUR COMPUTERS
+
+🔒 PRIVACY
+No account needed. Your data stays in your browser and your Chrome account and is never sent to any server.
+
+Available in English, Turkish, Spanish and Portuguese.
+
+---
+
+# Español (es) — ficha de la tienda
+
+## Nombre
+Kesintisiz İzle — Asistente de series para YouTube
+
+## Resumen
+Series en YouTube sin cortes: anuncios silenciados con minijuego, sigue donde lo dejaste, siguiente capítulo inteligente.
+
+## Descripción
+
+¿Ves series y películas en YouTube? Kesintisiz İzle hace que tu serie no se corte.
+
+🔇 ANUNCIOS SILENCIADOS
+El sonido se apaga cuando empieza un anuncio y vuelve al terminar. Los anuncios no se bloquean: los creadores siguen ganando.
+
+🎬 JUEGO EN LA PAUSA: ADIVINA LA PELÍCULA CON EMOJIS
+Mientras pasa el anuncio, se abre un pequeño juego en la esquina: mira los emojis y elige la película. 🦁👑🌅 = ? Cuando termina el anuncio, el juego se cierra y tu serie sigue.
+
+⏭️ SIGUIENTE CAPÍTULO INTELIGENTE
+¿Estás viendo el "Capítulo 1"? Al terminar pasas directo al Capítulo 2 de la misma serie, no a un video cualquiera. Funciona con títulos como "Capítulo 12", "Temporada 2 Capítulo 5", "Episodio 7" y más, también con series turcas dobladas. Se omiten avances y resúmenes.
+
+▶️ SIGUE DONDE LO DEJASTE
+Vuelve a abrir un video y continúa desde el segundo exacto.
+
+📺 MIS SERIES, 📌 MI LISTA, 🔔 AVISOS DE CAPÍTULOS NUEVOS · 📊 ESTADÍSTICAS E INSIGNIAS · 💻 SINCRONIZACIÓN
+
+🔒 PRIVACIDAD
+No necesitas cuenta. Tus datos se quedan en tu navegador y tu cuenta de Chrome y nunca se envían a ningún servidor.
+
+---
+
+# Português (pt-BR) — página da loja
+
+## Nome
+Kesintisiz İzle — Assistente de séries para YouTube
+
+## Resumo
+Séries no YouTube sem pausa: anúncios sem som com minijogo, continue de onde parou, próximo episódio inteligente.
+
+## Descrição
+
+Assiste séries e filmes no YouTube? O Kesintisiz İzle faz sua série não parar.
+
+🔇 ANÚNCIOS SEM SOM
+O som desliga quando começa um anúncio e volta quando acaba. Os anúncios não são bloqueados: os criadores continuam ganhando.
+
+🎬 JOGO NO INTERVALO: ADIVINHE O FILME PELOS EMOJIS
+Durante o anúncio, um joguinho abre no canto: veja os emojis e escolha o filme. 🐠🔍🌊 = ? Quando o anúncio acaba, o jogo fecha e sua série continua.
+
+⏭️ PRÓXIMO EPISÓDIO INTELIGENTE
+Está vendo o "Episódio 1"? Ao terminar, você vai direto para o Episódio 2 da mesma série, não para um vídeo qualquer. Funciona com títulos como "Episódio 12", "Temporada 2 Episódio 5", "Capítulo 7" e mais, inclusive novelas turcas dubladas. Prévias e resumos são ignorados.
+
+▶️ CONTINUE DE ONDE PAROU
+Abra o vídeo de novo e continue do segundo exato.
+
+📺 MINHAS SÉRIES, 📌 MINHA LISTA, 🔔 AVISOS DE EPISÓDIOS NOVOS · 📊 ESTATÍSTICAS E CONQUISTAS · 💻 SINCRONIZAÇÃO
+
+🔒 PRIVACIDADE
+Não precisa de conta. Seus dados ficam no seu navegador e na sua conta do Chrome e nunca são enviados a servidores.

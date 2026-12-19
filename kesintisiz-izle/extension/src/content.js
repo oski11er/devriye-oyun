@@ -8,7 +8,12 @@
 
   const C = globalThis.KI_CONFIG;
   const K = globalThis.KI;
-  const QS = globalThis.KI_QUESTIONS || [];
+  const T = K.t;
+  const LANG = K.lang();
+  // Kullanıcının dilinde adı olan sorular; yeterli soru yoksa İngilizce havuz.
+  const ALLQ = globalThis.KI_QUESTIONS || [];
+  const QLANG = ALLQ.filter(q => q.t && q.t[LANG]).length >= 12 ? LANG : 'en';
+  const QS = ALLQ.map((q, i) => ({ i, e: q.e, c: q.c, a: q.t && q.t[QLANG] })).filter(q => q.a);
   const $ = (s, r = document) => r.querySelector(s);
   const now = () => Date.now();
   // Güvenli DOM üretici: innerHTML kullanılmaz (YouTube'un Trusted Types politikası ve XSS'e karşı).
@@ -98,24 +103,24 @@
     R.append(
       h('div', { class: 'card game', id: 'game', hidden: true, 'aria-live': 'polite' },
         h('div', { class: 'top' },
-          h('span', {}, '🎬 Reklam molası · ', h('b', { id: 'cat' })),
-          h('button', { class: 'x', id: 'gx', 'aria-label': 'Oyunu kapat', text: '✕' })),
+          h('span', {}, T('adBreak') + ' · ', h('b', { id: 'cat' })),
+          h('button', { class: 'x', id: 'gx', 'aria-label': T('closeGame'), text: '✕' })),
         h('span', { class: 'gain', id: 'gain' }),
         h('div', { class: 'play' },
           h('div', { class: 'emo', id: 'emo' }),
           h('div', { class: 'opts', id: 'opts' }),
           h('div', { class: 'foot' },
-            h('span', {}, 'Puan: ', h('b', { id: 'sc', text: '0' })),
-            h('span', {}, '🔥 Seri: ', h('b', { id: 'st', text: '0' })))),
+            h('span', {}, T('score') + ': ', h('b', { id: 'sc', text: '0' })),
+            h('span', {}, '🔥 ' + T('streak') + ': ', h('b', { id: 'st', text: '0' })))),
         h('div', { class: 'sum' }, h('b', { id: 'sums' }), h('span', { id: 'sumt' })),
         h('div', { class: 'tbar' }, h('i', { id: 'tf' }))),
-      h('div', { class: 'pill note', id: 'adnote', hidden: true, text: 'Reklam bitince diziniz kaldığı yerden devam edecek' }),
+      h('div', { class: 'pill note', id: 'adnote', hidden: true, text: T('adNote') }),
       h('div', { class: 'card next', id: 'next', hidden: true },
-        h('div', { class: 'nt' }, 'Sonraki bölüm ', h('b', { id: 'nsec', text: '10' }), ' sn içinde'),
+        h('div', { class: 'nt' }, T('nextBefore'), h('b', { id: 'nsec', text: '10' }), T('nextAfter')),
         h('div', { class: 'nn', id: 'nname' }),
         h('div', { class: 'row' },
-          h('button', { class: 'pri', id: 'nplay', text: '▶ Şimdi oynat' }),
-          h('button', { id: 'ncancel', text: 'İptal' }))),
+          h('button', { class: 'pri', id: 'nplay', text: T('playNow') }),
+          h('button', { id: 'ncancel', text: T('cancel') }))),
       h('div', { class: 'pill toast', id: 'toast', hidden: true },
         h('span', { id: 'tmsg' }),
         h('button', { class: 'pri', id: 'tbtn', hidden: true }))
@@ -123,7 +128,7 @@
     R.getElementById('nplay').onclick = () => goNext();
     R.getElementById('ncancel').onclick = () => {
       nextCancelled = true; hideNext();
-      toast('Geri sayım iptal edildi. Bölüm bitince video duracak.');
+      toast(T('countdownCancelled'));
     };
     Game.bind(R);
     return R;
@@ -146,7 +151,7 @@
 
   // ---------------------------------------------------------------- Emojiden Film Bul
   const Game = (() => {
-    const CAT = { yd: 'Yerli dizi', yf: 'Yerli film', yb: 'Yabancı film', an: 'Animasyon' };
+    const CAT = { yd: T('catTrSeries'), yf: T('catTrFilm'), yb: T('catWorld'), an: T('catAnim') };
     let r = null, on = false, adDur = 0, cur = null, qT = 0, lock = false, closed = false;
     let brk = { s: 0, ok: 0, n: 0 }, G = null, seen = [], hideT = 0, loaded = false;
     const g = id => r.getElementById(id);
@@ -163,13 +168,12 @@
       g('gx').onclick = () => { closed = true; g('game').hidden = true; };
     }
     function pick() {
-      let pool = QS.map((q, i) => i).filter(i => !seen.includes(i));
-      if (!pool.length) { seen = []; pool = QS.map((q, i) => i); }
-      const i = pool[Math.random() * pool.length | 0];
-      seen.push(i);
-      const [e, a, c] = QS[i];
-      const wrong = shuf(QS.filter(q => q[2] === c && q[1] !== a)).slice(0, 2).map(q => q[1]);
-      return { e, a, c, opts: shuf([a, ...wrong]) };
+      let pool = QS.filter(q => !seen.includes(q.i));
+      if (!pool.length) { seen = seen.filter(i => !QS.some(q => q.i === i)); pool = QS; }
+      const q = pool[Math.random() * pool.length | 0];
+      seen.push(q.i);
+      const wrong = shuf(QS.filter(x => x.c === q.c && x.a !== q.a)).slice(0, 2).map(x => x.a);
+      return { e: q.e, a: q.a, c: q.c, opts: shuf([q.a, ...wrong]) };
     }
     function next() {
       cur = pick(); lock = false; qT = performance.now();
@@ -196,7 +200,7 @@
         if (G.streak > G.bestStreak) G.bestStreak = G.streak;
         btn.classList.add('ok');
         const gn = g('gain');
-        gn.textContent = '+' + pts + (bonus ? ' hızlı!' : '');
+        gn.textContent = '+' + pts + (bonus ? T('fast') : '');
         gn.classList.add('show');
         setTimeout(() => gn.classList.remove('show'), 600);
       } else {
@@ -237,8 +241,8 @@
       K.setGame(G).catch(() => {});
       chrome.storage.local.set({ seen }).catch(() => {});
       if (closed || brk.n === 0) { box.hidden = true; return; }
-      g('sums').textContent = '+' + brk.s + ' puan';
-      g('sumt').textContent = brk.ok + '/' + brk.n + ' doğru · Rekor: ' + G.best + ' · Diziniz devam ediyor';
+      g('sums').textContent = T('points', brk.s);
+      g('sumt').textContent = T('summary', brk.ok, brk.n, G.best);
       g('tf').style.width = '0%';
       box.classList.add('done');
       hideT = setTimeout(() => { if (!on) box.hidden = true; }, 2400);
@@ -377,7 +381,7 @@
     if (!b) return;
     b.click();
     setTimeout(() => { const x = video(); if (x && x.paused) x.play().catch(() => {}); }, 300);
-    toast('“Devam ediyor musunuz?” uyarısı kapatıldı, izlemeye devam ediliyor.');
+    toast(T('stillWatching'));
   }
 
   // ---------------------------------------------------------------- kaldığın yerden devam
@@ -392,9 +396,9 @@
     if (sec < 30 || sec > v.duration - 30 || Math.abs(v.currentTime - sec) < 15) return;
     if (S.resume === 'auto') {
       v.currentTime = sec;
-      toast('Kaldığın yerden devam ediliyor: ' + K.fmt(sec));
+      toast(T('resumingAt', K.fmt(sec)));
     } else {
-      toast('Bu videoyu ' + K.fmt(sec) + '’de bırakmıştın.', '▶ Oradan devam et',
+      toast(T('leftAt', K.fmt(sec)), T('resumeBtn'),
         () => { const x = video(); if (x) x.currentTime = sec; }, 10000);
     }
   }
@@ -507,7 +511,7 @@
     } else if (!nextCancelled && nextState === 'none' && curEp) {
       // Bir dizi bölümü bitti ama sonraki bölüm bulunamadı: alakasız video başlamasın.
       v.pause(); nextCancelled = 'done';
-      toast('Sonraki bölüm bulunamadı; alakasız bir video başlamasın diye durduruldu.', null, null, 8000);
+      toast(T('noNext'), null, null, 8000);
     }
   }
   function endFallback(v) {
@@ -590,10 +594,10 @@
     if (!vid) return { ok: false };
     if (what === 'series' && listId) {
       await K.addList({ type: 'series', id: listId, title: panelTitle() || curTitle(), channel: curChannel(), thumb: vid });
-      toast('Dizi Listem’e eklendi ✓');
+      toast(T('seriesAdded'));
     } else {
       await K.addList({ type: 'video', id: vid, list: listId || '', title: curTitle(), channel: curChannel(), thumb: vid });
-      toast('Listem’e eklendi ✓');
+      toast(T('videoAdded'));
     }
     return { ok: true };
   }
@@ -601,7 +605,7 @@
     if (!listId) return { ok: false };
     await K.follow({ id: listId, title: panelTitle() || curTitle(), channel: curChannel(), thumb: vid });
     capture(true);
-    toast('Dizi takip ediliyor. Yeni bölüm gelince haber vereceğiz 🔔');
+    toast(T('following'));
     return { ok: true };
   }
 

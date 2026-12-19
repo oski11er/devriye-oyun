@@ -1,5 +1,18 @@
 # Değişiklik günlüğü
 
+## 1.3.0 — 2026-12-19
+
+### Uluslararası kullanım
+- Arayüz **Türkçe, İngilizce, İspanyolca ve Portekizce** (`_locales/en, tr, es, pt_BR, pt_PT`); tarayıcının diline göre otomatik seçilir, desteklenmeyen dillerde İngilizce.
+- **Çok dilli bölüm tanıma:** "Bölüm", "Episode", "Season/Episode", "S01E05", "Capítulo", "Temporada", "Episodio", "Episódio", "Folge", "Épisode", "Puntata", "Серия". "Audio Español", "Doblado", "Legendado" gibi kanal ekleri dizi adından ayıklanır; avance, prévia, resumen, trailer gibi videolar bölüm sayılmaz.
+- Sonraki bölüm araması dil bağımsız: başlıktaki bölüm numarası bir artırılarak aranır ("Kara Sevda Capítulo 12" → "Kara Sevda Capítulo 13").
+- **Emojiden Film Bul dile göre:** Türk kullanıcılar yerli dizi/film + dünya filmlerini, diğer diller dünya filmleri ve animasyonları kendi dillerindeki adlarıyla görür (83 soru; 11 yeni).
+- Tarih, gün adı ve süre birimleri kullanıcının dilinde.
+- Mağaza metinleri (EN/ES/PT) ve İngilizce gizlilik politikası eklendi.
+
+### Geliştirme
+- `tests/i18n.test.js`: çeviri dosyaları aynı anahtarlara sahip mi, mağaza karakter sınırları, koddaki her anahtarın çevirisi var mı, 10+ dilde bölüm tanıma, İspanyolca panel ve İngilizce oyun.
+
 ## 1.2.0 — 2026-12-19
 
 Telefonda yapılan ilk gerçek testin geri bildirimine göre.

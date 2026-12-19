@@ -8,7 +8,7 @@ Kesintisiz İzle ("eklenti"), YouTube'da dizi ve film izleme deneyimini iyileşt
 
 Eklenti, yalnızca çalışması için gereken aşağıdaki bilgileri saklar:
 
-- İzlenen YouTube videolarının kimliği, başlığı ve kaldığınız saniye (kaldığınız yerden devam için)
+- İzlenen YouTube videolarının kimliği, başlığı ve kaldığınız saniye (kaldığınız yerden devam ve sonraki bölümü bulmak için)
 - Listem'e eklediğiniz videolar ve diziler
 - Takip ettiğiniz oynatma listeleri ve izlediğiniz bölümler
 - Günlük izleme süresi ve bitirilen bölüm sayısı (istatistik için)
@@ -23,7 +23,7 @@ Eklenti, yalnızca çalışması için gereken aşağıdaki bilgileri saklar:
 
 ## Ağ istekleri
 
-Eklenti yalnızca `www.youtube.com` adresine, takip ettiğiniz oynatma listelerinde yeni bölüm olup olmadığını kontrol etmek için istek gönderir (herkese açık RSS akışı ve oynatma listesi sayfası). Bu isteklerle kişisel veri gönderilmez.
+Eklenti yalnızca `www.youtube.com` adresine istek gönderir: takip ettiğiniz oynatma listelerinde yeni bölüm olup olmadığını kontrol etmek (herkese açık RSS akışı ve oynatma listesi sayfası) ve izlediğiniz dizinin sonraki bölümünü YouTube aramasında bulmak için. Bu istekler **çerezsiz** gönderilir; YouTube geçmişinize yazılmaz ve kişisel veri içermez.
 
 ## Verilerinizi silme
 

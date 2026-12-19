@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Kesintisiz İzle — YouTube Dizi Asistanı",
-  "short_name": "Kesintisiz İzle",
-  "version": "1.2.0",
-  "description": "YouTube'da dizi/film keyfi: sessiz reklam, reklam molası oyunu, kaldığın yerden devam, akıllı sonraki bölüm, yeni bölüm bildirimi.",
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShort__",
+  "version": "1.3.0",
+  "default_locale": "en",
+  "description": "__MSG_extDesc__",
   "minimum_chrome_version": "110",
   "icons": {
     "16": "icons/icon16.png",
@@ -13,7 +14,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Kesintisiz İzle",
+    "default_title": "__MSG_extShort__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -56,7 +57,7 @@
       "suggested_key": {
         "default": "Alt+Shift+L"
       },
-      "description": "Açık videoyu Listem'e ekle"
+      "description": "__MSG_cmdAdd__"
     }
   }
 }

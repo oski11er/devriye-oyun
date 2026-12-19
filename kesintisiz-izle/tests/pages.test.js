@@ -4,11 +4,11 @@ const today=new Date();const pad=n=>String(n).padStart(2,'0');const tk=today.get
 const syncD={pos:{abc12345678:[300,1200,Date.now(),'Kurtlar Vadisi 12. Bölüm','PL1'],'bad id':[1,2,3,'x','']},'L:abc12345678':{type:'video',id:'abc12345678',title:'Test',channel:'Kanal',url:'javascript:alert(1)',thumb:'abc12345678',added:1},'L:evil':{type:'video',id:'javascript:alert(1)',title:'x',added:2},'F:PL1':{id:'PL1',title:'Kurtlar Vadisi',channel:'Kanal',thumb:'abc12345678',added:1,watched:['e1aaaaaaaaa']},game:{best:42,right:12,total:300,bestStreak:21,streak:3}};
 const localD={daily:{[tk]:{sec:5400,eps:6,night:true}},'EP:PL1':{title:'KV',eps:[{id:'e1aaaaaaaaa',t:'Bölüm 1'},{id:'abc12345678',t:'Bölüm 2'},{id:'e3aaaaaaaaa',t:'Bölüm 3'},{id:'<script>',t:'kötü'}]}};
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
-async function load(file,hash){
+async function load(file,hash,locale){
  const html=fs.readFileSync(dir+'/'+file,'utf8').replace(/<script src="[^"]+"><\/script>/g,'').replace(/<link[^>]+>/g,'');
  const dom=new JSDOM(html,{url:'chrome-extension://x/'+file+(hash||''),runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;
  const errs=[];w.addEventListener('error',e=>errs.push(e.message));
- w.chrome={storage:{sync:mk(syncD),local:mk(localD),onChanged:{addListener(){}}},tabs:{query:async()=>[{id:1,url:'https://www.youtube.com/watch?v=abc12345678&list=PL1'}],sendMessage:async(id,m)=>m.cmd==='info'?{vid:'abc12345678',listId:'PL1',title:'Kurtlar Vadisi 12',channel:'Kanal',cur:300,dur:1200}:{ok:true},create(){}},runtime:{sendMessage:async()=>({ok:true})}};
+ w.chrome={i18n:require('./i18n-mock')(locale||'tr'),storage:{sync:mk(syncD),local:mk(localD),onChanged:{addListener(){}}},tabs:{query:async()=>[{id:1,url:'https://www.youtube.com/watch?v=abc12345678&list=PL1'}],sendMessage:async(id,m)=>m.cmd==='info'?{vid:'abc12345678',listId:'PL1',title:'Kurtlar Vadisi 12',channel:'Kanal',cur:300,dur:1200}:{ok:true},create(){}},runtime:{sendMessage:async()=>({ok:true})}};
  w.eval(fs.readFileSync(dir+'/src/storage.js','utf8'));w.eval(fs.readFileSync(dir+'/'+file.replace('.html','.js'),'utf8'));
  await new Promise(r=>setTimeout(r,300));return {w,errs};
 }

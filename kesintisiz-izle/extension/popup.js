@@ -1,6 +1,8 @@
 {
 'use strict';
 const K = globalThis.KI;
+const T = K.t;
+K.applyI18n(document);
 const $ = id => document.getElementById(id);
 const make = (tag, props = {}, kids = []) => {
   const n = Object.assign(document.createElement(tag), props);
@@ -15,7 +17,7 @@ function say(t) { $('msg').textContent = t; setTimeout(() => { $('msg').textCont
 
 async function send(msg) {
   try { return await chrome.tabs.sendMessage(tab.id, msg); }
-  catch (e) { say('Sayfayı yenileyip tekrar dene.'); return null; }
+  catch (e) { say(T('reloadTry')); return null; }
 }
 
 async function renderNow() {
@@ -25,7 +27,7 @@ async function renderNow() {
   try { info = await chrome.tabs.sendMessage(tab.id, { cmd: 'info' }); } catch (e) { info = null; }
   const body = $('nowBody');
   if (!info || !info.vid) {
-    body.textContent = 'Eklenti bu sekmede henüz çalışmıyor. Sayfayı bir kez yenile.';
+    body.textContent = T('notReady');
     return;
   }
   body.className = '';
@@ -35,17 +37,17 @@ async function renderNow() {
     make('div', { className: 'muted', textContent: info.channel + (info.dur ? ' · ' + K.fmt(info.cur) + ' / ' + K.fmt(info.dur) : '') })
   );
   const acts = make('div', { className: 'acts' });
-  const b1 = make('button', { className: 'pri', textContent: '＋ Videoyu Listem’e ekle' });
-  b1.onclick = async () => { if ((await send({ cmd: 'addList', what: 'video' }))?.ok) say('Listem’e eklendi ✓'); };
+  const b1 = make('button', { className: 'pri', textContent: T('addVideo') });
+  b1.onclick = async () => { if ((await send({ cmd: 'addList', what: 'video' }))?.ok) say(T('videoAdded')); };
   acts.append(b1);
   if (K.isList(info.listId)) {
-    const b2 = make('button', { textContent: '＋ Diziyi Listem’e ekle' });
-    b2.onclick = async () => { if ((await send({ cmd: 'addList', what: 'series' }))?.ok) say('Dizi Listem’e eklendi ✓'); };
+    const b2 = make('button', { textContent: T('addSeries') });
+    b2.onclick = async () => { if ((await send({ cmd: 'addList', what: 'series' }))?.ok) say(T('seriesAdded')); };
     const followed = K.isList(info.listId) && (await chrome.storage.sync.get('F:' + info.listId))['F:' + info.listId];
-    const b3 = make('button', { textContent: followed ? '✓ Dizi takip ediliyor (bırak)' : '🔔 Diziyi takip et' });
+    const b3 = make('button', { textContent: followed ? T('followingBtn') : T('followBtn') });
     b3.onclick = async () => {
-      if (followed) { await K.unfollow(info.listId); say('Takip bırakıldı.'); }
-      else if ((await send({ cmd: 'follow' }))?.ok) say('Takip ediliyor. Yeni bölümde bildirim gelecek.');
+      if (followed) { await K.unfollow(info.listId); say(T('unfollowed')); }
+      else if ((await send({ cmd: 'follow' }))?.ok) say(T('followOk'));
       renderNow();
     };
     acts.append(b2, b3);
@@ -75,7 +77,7 @@ async function renderCont() {
     const bar = make('div', { className: 'bar' }, [make('i')]);
     bar.firstChild.style.width = (dur ? Math.min(100, sec / dur * 100) : 0) + '%';
     a.append(make('img', { src: K.thumb(id), alt: '' }),
-      make('div', { className: 'grow' }, [make('span', { textContent: title || 'Video' }), make('span', { className: 'muted', textContent: K.fmt(sec) + ' / ' + K.fmt(dur) }), bar]));
+      make('div', { className: 'grow' }, [make('span', { textContent: title || T('videoFallback') }), make('span', { className: 'muted', textContent: K.fmt(sec) + ' / ' + K.fmt(dur) }), bar]));
     a.onclick = e => { e.preventDefault(); chrome.tabs.create({ url }); };
     box.append(a);
   });

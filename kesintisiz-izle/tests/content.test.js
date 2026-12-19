@@ -7,7 +7,7 @@ const origAS=w.Element.prototype.attachShadow;w.Element.prototype.attachShadow=f
 // chrome mock
 const mk=()=>{let d={};const ls=[];return{_d:()=>d,get:async k=>{if(k==null)return {...d};if(typeof k==='string')return k in d?{[k]:d[k]}:{};const o={};k.forEach(x=>{if(x in d)o[x]=d[x]});return o},set:async o=>{Object.assign(d,JSON.parse(JSON.stringify(o)))},remove:async k=>{delete d[k]},clear:async()=>{d={}}}};
 const listeners=[];
-let findNextReply=null;const findCalls=[];w.chrome={runtime:{id:'x',sendMessage:async m=>{findCalls.push(m);return findNextReply},onMessage:{addListener:f=>w.__msg=f}},storage:{sync:mk(),local:mk(),onChanged:{addListener:f=>listeners.push(f)}}};
+let findNextReply=null;const findCalls=[];w.chrome={i18n:require('./i18n-mock')('tr'),runtime:{id:'x',sendMessage:async m=>{findCalls.push(m);return findNextReply},onMessage:{addListener:f=>w.__msg=f}},storage:{sync:mk(),local:mk(),onChanged:{addListener:f=>listeners.push(f)}}};
 const v=w.document.querySelector('video');
 let st={dur:30,cur:0,paused:false,muted:false};
 Object.defineProperty(v,'duration',{get:()=>st.dur});

@@ -61,38 +61,66 @@
   }
 
 
-  // ---- bölüm tanıma ----
-  // "Kurtlar Vadisi Pusu 1. Bölüm", "Bölüm 12", "2. Sezon 5. Bölüm", "S01E05", "Episode 7" gibi başlıklardan
-  // dizi adını ve bölüm numarasını çıkarır. Fragman, özet, kamera arkası vb. bölüm sayılmaz.
-  const BAD_RE = /fragman|trailer|teaser|tanıtım|tanitim|özet|ozet|kamera arkası|kamera arkasi|kesit|sahne|klip|#shorts|reaction|tepki|yorum|inceleme|final sahnesi|canlı|canli|bölüm sonu|bolum sonu/i;
-  const trLower = t => String(t || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
-  const fold = t => trLower(t).replace(/\u0307/g, '').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c');
-  const NOISE = /\b(full ?hd|hd|4k|1080p|720p|tek parça|tek parca|yeni|resmi|official|izle|full|türk dizisi|turk dizisi)\b/g;
+  // ---- dil ----
+  // chrome.i18n: arayüz metinleri _locales/<dil>/messages.json dosyalarından gelir.
+  const t = (k, ...subs) => {
+    try { return (chrome.i18n && chrome.i18n.getMessage(k, subs.map(String))) || k; } catch (e) { return k; }
+  };
+  function lang() {
+    let l;
+    try { l = (chrome.i18n && chrome.i18n.getUILanguage()) || 'en'; } catch (e) { l = 'en'; }
+    const b = String(l).toLowerCase().split(/[-_]/)[0];
+    return ['tr', 'en', 'es', 'pt'].includes(b) ? b : 'en';
+  }
+  function applyI18n(root) {
+    root.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+    root.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', t(e.dataset.i18nAria)));
+    if (root.documentElement) root.documentElement.lang = lang();
+  }
+
+  // ---- bölüm tanıma (çok dilli) ----
+  // "Kurtlar Vadisi Pusu 1. Bölüm", "2. Sezon 5. Bölüm", "Season 2 Episode 5", "S01E05", "Episode 7",
+  // "Capítulo 12", "Temporada 2 Capítulo 5", "Episódio 3", "Folge 4", "Épisode 6", "Puntata 8", "Серия 9"
+  // gibi başlıklardan dizi adını ve bölüm numarasını çıkarır. Fragman, özet vb. bölüm sayılmaz.
+  const BAD_RE = /fragman|trailer|tr[aá]iler|teaser|tanıtım|tanitim|özet|ozet|kamera arkas|kesit|sahne|klip|#shorts|reaction|reacci[oó]n|rea[cç][aã]o|react|tepki|inceleme|review|rese[ñn]a|recap|resumen|resumo|avance|adelanto|pr[eé]via|promo|bastidores|making of|behind the scenes|bande[- ]annonce|vorschau|трейлер|анонс|canlı yayın|live stream|en vivo|ao vivo/i;
+  const NOISE = /\b(full ?hd|hd|4k|1080p|720p|tek parca|yeni|resmi|official|oficial|izle|full|full episode|completo|completa|turk dizisi|turkish series|serie turca|novela turca|audio espanol|en espanol|doblado al espanol|doblado|subtitulado|sub espanol|legendado|dublado|em portugues|english subtitles?|eng ?sub|subtitles?)\b/g;
+  const fold = x => String(x || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  const EP = '(?:b[oö]l[uü]m|episode|ep\\.?|cap[ií]tulo|cap\\.|episodio|epis[oó]dio|folge|[ée]pisode|puntata|серия|эпизод)';
+  const SEASON = '(?:sezon|season|temporada|staffel|saison|stagione|сезон)';
+  const NB = '(?<![\\p{L}\\p{N}])';
   const EP_PATTERNS = [
-    { re: /(\d{1,2})\s*\.?\s*sezon\s*[,\-–|]?\s*(\d{1,4})\s*\.?\s*b[oö]l[uü]m/i, s: 1, e: 2 },
-    { re: /\bs(\d{1,2})\s*[ .-]?\s*e(\d{1,4})\b/i, s: 1, e: 2 },
-    { re: /(\d{1,4})\s*\.?\s*b[oö]l[uü]m/i, e: 1 },
-    { re: /b[oö]l[uü]m\s*[:#\-–]?\s*(\d{1,4})\b/i, e: 1 },
-    { re: /\b(?:episode|ep\.?)\s*(\d{1,4})\b/i, e: 1 }
+    // sezon + bölüm
+    { re: new RegExp('(\\d{1,2})\\s*\\.?\\s*' + SEASON + '\\s*[,\\-–|:]?\\s*(\\d{1,4})\\s*\\.?\\s*' + EP, 'iu'), s: 1, e: 2 },
+    { re: new RegExp(NB + SEASON + '\\s*(\\d{1,2})\\s*[,\\-–|:]?\\s*' + EP + '\\s*#?(\\d{1,4})', 'iu'), s: 1, e: 2 },
+    { re: new RegExp(NB + 's(\\d{1,2})\\s*[ .-]?\\s*e(\\d{1,4})(?![\\p{L}\\p{N}])', 'iu'), s: 1, e: 2 },
+    { re: new RegExp(NB + 't(\\d{1,2})\\s*[ .-]?\\s*(?:e|ep|cap)\\.?\\s*(\\d{1,4})(?![\\p{L}\\p{N}])', 'iu'), s: 1, e: 2 },
+    // yalnızca bölüm: "12. Bölüm", "12 серия"
+    { re: new RegExp('(\\d{1,4})\\s*\\.?\\s*(?:b[oö]l[uü]m|серия)', 'iu'), e: 1 },
+    // "Bölüm 12", "Episode 12", "Capítulo 12"
+    { re: new RegExp(NB + EP + '\\s*[:#\\-–]?\\s*(\\d{1,4})(?![\\p{N}])', 'iu'), e: 1 }
   ];
-  function seriesKey(t) {
-    return fold(t).replace(NOISE, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  function seriesKey(x) {
+    return fold(x).replace(NOISE, ' ').replace(/[^a-z0-9\u0400-\u04ff]+/g, ' ').trim();
   }
   function parseEpisode(title) {
-    const t = String(title || '');
-    if (!t || BAD_RE.test(t)) return null;
+    const raw = String(title || '').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x660));
+    if (!raw || BAD_RE.test(raw)) return null;
     for (const p of EP_PATTERNS) {
-      const m = t.match(p.re);
+      const m = raw.match(p.re);
       if (!m) continue;
       const ep = parseInt(m[p.e], 10);
       if (!(ep > 0 && ep < 5000)) continue;
       const season = p.s ? parseInt(m[p.s], 10) : 0;
-      const before = t.slice(0, m.index), after = t.slice(m.index + m[0].length);
+      const before = raw.slice(0, m.index).replace(/[\s|\-–:(]+$/, '');
+      const after = raw.slice(m.index + m[0].length).replace(/^[\s|\-–:)]+/, '').split(/[|\-–(]/)[0];
       // Dizi adı genelde bölüm ifadesinden öncedir; önce boşsa sonrasını kullan.
-      let series = seriesKey(before.replace(/[|\-–:]+\s*$/, ''));
-      if (series.length < 2) series = seriesKey(after.replace(/^\s*[|\-–:]+\s*/, '').split(/[|\-–]/)[0]);
+      let series = seriesKey(before), name = before;
+      if (series.length < 2) { series = seriesKey(after); name = after.trim(); }
       if (series.length < 2) continue;
-      return { series, ep, season };
+      // Arama sorgusu: başlıktaki bölüm numarası bir artırılır (dil bağımsız).
+      const seg = m[0].replace(/(\d+)(?!.*\d)/, d => String(ep + 1).padStart(d.length, '0'));
+      return { series, ep, season, query: (name + ' ' + seg).replace(/\s+/g, ' ').trim().slice(0, 120) };
     }
     return null;
   }
@@ -131,6 +159,9 @@
     isVid,
     isList,
     cut: str,
+    t,
+    lang,
+    applyI18n,
     parseEpisode,
     sameSeries,
     pickNextEpisode,
@@ -146,9 +177,10 @@
     fmtDur(sec) {
       sec = Math.round(sec || 0);
       const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
-      if (h && m) return h + ' sa ' + m + ' dk';
-      if (h) return h + ' sa';
-      return m + ' dk';
+      const H = t('unitH'), M = t('unitM');
+      if (h && m) return h + ' ' + H + ' ' + m + ' ' + M;
+      if (h) return h + ' ' + H;
+      return m + ' ' + M;
     },
 
     // ---- güvenli URL üreticiler (yalnızca doğrulanmış kimliklerden) ----

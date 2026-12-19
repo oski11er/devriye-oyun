@@ -21,6 +21,7 @@ YouTube'da dizi ve film izleyenler için Chrome eklentisi (Manifest V3). Reklam�
 | 📌 | Listem | Video veya diziyi sonra izlemek için kaydet (`Alt+Shift+L`). |
 | 🔔 | Yeni bölüm bildirimi | Takip edilen listeler saatte bir kontrol edilir. |
 | 📊 | İstatistik ve rozetler | Son 7 gün, seri, bitirilen bölüm, oyun rekorları, 6 rozet. |
+| 🌍 | 4 dil | Arayüz Türkçe, İngilizce, İspanyolca, Portekizce; bölüm tanıma 10'dan fazla dilde. |
 | 💻 | Bilgisayarlar arası senkron | Ayarlar, Listem, takipler, kaldığın yerler ve oyun skoru Chrome hesabınla taşınır. |
 
 ## Güvenlik özeti
@@ -80,9 +81,13 @@ GitHub Actions iş akışları deponun kökündeki `.github/workflows/kesintisiz
 
 Eklenti YouTube'un sayfa yapısını okur. Bir özellik bozulursa YouTube'da sağ tık → **İncele** ile yeni sınıf adını bul, `extension/src/config.js` dosyasını güncelle, testleri çalıştır ve yeni sürüm yayınla. Reklam tespiti oynatıcıdaki `ad-showing` / `ad-interrupting` sınıflarına dayanır.
 
+### Çeviri eklemek / düzeltmek
+
+Arayüz metinleri `extension/_locales/<dil>/messages.json` dosyalarındadır (`en` varsayılan). Yeni dil için `en` klasörünü kopyalayıp metinleri çevir; `npm test` eksik anahtar veya mağaza sınırını aşan metin varsa hata verir. Bölüm tanıma kalıpları `extension/src/storage.js` içindeki `EP_PATTERNS`, `BAD_RE` ve `NOISE` ifadeleridir.
+
 ### Soru eklemek
 
-`extension/src/questions.js` içine aynı biçimde satır ekle: `["🐺🏞️🔫", "Kurtlar Vadisi", "yd"]`. Kategoriler: `yd` yerli dizi, `yf` yerli film, `yb` yabancı film, `an` animasyon. Her kategoride en az 3 soru olmalı.
+`extension/src/questions.js` içine aynı biçimde satır ekle: `{"e": "🦁👑🌅", "c": "an", "t": {"tr": "Aslan Kral", "en": "The Lion King", "es": "El rey león", "pt": "O Rei Leão"}}`. Kategoriler: `yd` yerli dizi, `yf` yerli film, `yb` dünya filmi, `an` animasyon. Soru yalnızca adı yazılan dillerde sorulur; her dilde her kategoride en az 3 soru olmalı.
 
 ## Bilinen sınırlar
 

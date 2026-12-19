@@ -9,8 +9,15 @@ const fail = msg => errors.push(msg);
 
 if (m.manifest_version !== 3) fail('manifest_version 3 olmalı');
 if (!/^\d+\.\d+\.\d+$/.test(m.version)) fail('version x.y.z biçiminde olmalı');
-if ((m.description || '').length > 132) fail('description 132 karakteri aşıyor');
-if ((m.name || '').length > 75) fail('name 75 karakteri aşıyor');
+// Ad ve açıklama çeviri dosyalarından gelir: her dilde mağaza sınırları kontrol edilir.
+if (!m.default_locale || !existsSync(join(root, '_locales', m.default_locale, 'messages.json'))) fail('default_locale ve çeviri dosyası gerekli');
+for (const loc of existsSync(join(root, '_locales')) ? readdirSync(join(root, '_locales')) : []) {
+  const msgs = JSON.parse(readFileSync(join(root, '_locales', loc, 'messages.json'), 'utf8'));
+  const val = v => (/^__MSG_(\w+)__$/.test(v) ? msgs[v.slice(6, -2)]?.message : v) || '';
+  if (val(m.description).length > 132) fail(loc + ': açıklama 132 karakteri aşıyor');
+  if (val(m.name).length > 75) fail(loc + ': ad 75 karakteri aşıyor');
+  if (!val(m.name)) fail(loc + ': ad çevirisi eksik');
+}
 
 const allowedPerms = ['storage', 'alarms', 'notifications', 'activeTab'];
 for (const p of m.permissions || []) if (!allowedPerms.includes(p)) fail('beklenmeyen izin: ' + p);

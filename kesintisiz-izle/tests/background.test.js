@@ -23,6 +23,7 @@ const ctx = {
     return { ok: true, headers: { get: () => null }, text: async () => '"numVideosText":{"runs":[{"text":"2"}' };
   },
   chrome: {
+    i18n: require('./i18n-mock')('tr'),
     runtime: { id: 'me', getURL: p => 'chrome-extension://me/' + p, onInstalled: { addListener() {} }, onStartup: { addListener() {} }, onMessage: { addListener: f => { onMsg = f; } } },
     alarms: { get() {}, create() {}, onAlarm: { addListener() {} } },
     storage: { sync: store(sync), local: store(local) },
@@ -52,7 +53,7 @@ const ask = (m, sender) => new Promise(r => { const ret = onMsg(m, sender, r); i
   const yt = { id: 'me', url: 'https://www.youtube.com/watch?v=AAAAAAAAAAA', tab: { id: 7 } };
   const nx = await ask({ cmd: 'findNext', title: 'Kurtlar Vadisi Pusu 1. Bölüm', channel: 'KV' }, yt);
   ok(nx && nx.id === 'NNNNNNNNNNN', 'search finds real episode 2 (trailer and other series skipped): ' + JSON.stringify(nx));
-  ok(searched.length === 1 && decodeURIComponent(searched[0]).includes('kurtlar vadisi pusu 2. bölüm'), 'search query built from series + next episode');
+  ok(searched.length === 1 && decodeURIComponent(searched[0]).includes('Kurtlar Vadisi Pusu 2. Bölüm'), 'search query built from series + next episode');
   ok(await ask({ cmd: 'findNext', title: 'x 1. Bölüm' }, yt) === null, 'per-tab rate limit');
   ok(await ask({ cmd: 'findNext', title: 'Kurtlar Vadisi Pusu 1. Bölüm' }, { id: 'me', url: 'https://evil.example/', tab: { id: 8 } }) === 'ignored', 'findNext from non-YouTube page rejected');
   ok(await ask({ cmd: 'findNext', title: 'a'.repeat(400) }, { ...yt, tab: { id: 9 } }) === 'ignored', 'oversized title rejected');
