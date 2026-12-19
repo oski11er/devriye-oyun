@@ -35,4 +35,4 @@ Dashboard → Settings → **Delete all data**. Uninstalling the extension also 
 
 ## Contact
 
-youflix@gmail.com
+nextep1@gmail.com

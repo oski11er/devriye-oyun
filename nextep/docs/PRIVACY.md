@@ -31,4 +31,4 @@ Panel → Ayarlar → **Tüm verileri sil** ile tüm verileri silebilirsiniz. Ek
 
 ## İletişim
 
-Sorularınız için: youflix@gmail.com
+Sorularınız için: nextep1@gmail.com
