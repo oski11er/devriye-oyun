@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="dashTitle">NextEp — Dashboard</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div class="brand"><img src="icons/icon128.png" alt=""><span data-i18n="extShort">NextEp</span></div>
+      <span class="muted" id="syncNote" data-i18n="syncNote"></span>
+    </div>
+    <nav id="nav">
+      <a href="#devam" data-i18n="continueWatching">Continue watching</a>
+      <a href="#listem" data-i18n="navList">My List</a>
+      <a href="#diziler" data-i18n="navSeries">My Series</a>
+      <a href="#istatistik" data-i18n="navStats">Stats</a>
+      <a href="#ayarlar" data-i18n="navSettings">Settings</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-hosgeldin">
+    <div class="welcome">
+      <div>
+        <h1 data-i18n="welH"></h1>
+        <p class="lead" data-i18n="welLead"></p>
+        <div class="steps">
+          <div class="step"><span>1</span><div><b data-i18n="welS1"></b><span class="muted" data-i18n="welS1d"></span></div></div>
+          <div class="step"><span>2</span><div><b data-i18n="welS2"></b><span class="muted" data-i18n="welS2d"></span></div></div>
+          <div class="step"><span>3</span><div><b data-i18n="welS3"></b><span class="muted" data-i18n="welS3d"></span></div></div>
+        </div>
+        <p class="mt20"><button class="pri" id="goStart" data-i18n="explore"></button></p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="g"><div class="muted" data-i18n="mockCat"></div><div class="e">🦁👑🌅</div><div class="o ok" data-i18n="mockA"></div><div class="o" data-i18n="mockB"></div><div class="o" data-i18n="mockC"></div></div>
+        <span class="ad" data-i18n="mockAd"></span><div class="bar2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-devam">
+    <h1 data-i18n="continueWatching"></h1>
+    <p class="lead" data-i18n="contLead"></p>
+    <div class="grid" id="contGrid"></div>
+  </section>
+
+  <section class="view" id="v-listem">
+    <h1 data-i18n="navList"></h1>
+    <p class="lead" data-i18n="listLead"></p>
+    <div class="grid" id="listGrid"></div>
+  </section>
+
+  <section class="view" id="v-diziler">
+    <h1 data-i18n="navSeries"></h1>
+    <p class="lead" data-i18n="seriesLead"></p>
+    <div class="actions mb18"><button id="checkNow" data-i18n="checkNow"></button><span class="muted" id="lastCheck"></span></div>
+    <div id="seriesList"></div>
+  </section>
+
+  <section class="view" id="v-istatistik">
+    <h1 id="statTitle" data-i18n="statsTitle"></h1>
+    <p class="lead" data-i18n="statsLead"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="box"><h2 data-i18n="last7"></h2><div class="days" id="days"></div></div>
+      <div class="box"><h2 data-i18n="gameName"></h2><div class="kpis m0" id="gameKpis"></div></div>
+    </div>
+    <div class="box mt20"><h2 data-i18n="badgesH"></h2><div class="badges" id="badges"></div></div>
+    <p class="mt20"><button class="pri" id="share" data-i18n="shareWeek"></button></p>
+  </section>
+
+  <section class="view set" id="v-ayarlar">
+    <h1 data-i18n="navSettings"></h1>
+    <p class="lead" data-i18n="settingsLead"></p>
+    <div class="box">
+      <h2 data-i18n="adBreakPlain"></h2>
+      <label class="switch"><span><span data-i18n="setMute"></span><small data-i18n="setMuteD"></small></span><input type="checkbox" data-k="muteAds"></label>
+      <label class="switch"><span><span data-i18n="gameName"></span><small data-i18n="setGameD"></small></span><input type="checkbox" data-k="adGame"></label>
+      <label class="switch"><span><span data-i18n="setSkip"></span><small data-i18n="setSkipD"></small></span><input type="checkbox" data-k="autoSkip"></label>
+    </div>
+    <div class="box">
+      <h2 data-i18n="setWatchH"></h2>
+      <label class="switch"><span><span data-i18n="setCont"></span><small data-i18n="setContD"></small></span><input type="checkbox" data-k="autoContinue"></label>
+      <div class="field"><span><span data-i18n="setResume"></span><small data-i18n="setResumeD"></small></span>
+        <select id="resume"><option value="ask" data-i18n="optAsk"></option><option value="auto" data-i18n="optAuto"></option><option value="off" data-i18n="optOff"></option></select></div>
+      <label class="switch"><span><span data-i18n="setNext"></span><small data-i18n="setNextD"></small></span><input type="checkbox" data-k="nextCountdown"></label>
+      <div class="field"><span data-i18n="setCountdown"></span>
+        <select id="countdownSec"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></div>
+    </div>
+    <div class="box">
+      <h2 data-i18n="setNotifH"></h2>
+      <label class="switch"><span><span data-i18n="setNotif"></span><small data-i18n="setNotifD"></small></span><input type="checkbox" data-k="notify"></label>
+      <label class="switch"><span><span data-i18n="setStats"></span><small data-i18n="setStatsD"></small></span><input type="checkbox" data-k="stats"></label>
+    </div>
+    <div class="box">
+      <h2 data-i18n="setKeysH"></h2>
+      <div class="field"><span data-i18n="keyAdd"></span><b>Alt+Shift+L</b></div>
+      <p class="muted note" data-i18n="keysNote"></p>
+    </div>
+    <div class="box">
+      <h2 data-i18n="setDataH"></h2>
+      <p class="muted mt0" data-i18n="dataNote"></p>
+      <div class="actions"><button id="export" data-i18n="export"></button><button class="danger" id="wipe" data-i18n="wipe"></button></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="src/storage.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+{
+  "extName": {
+    "message": "NextEp — Series Assistant for YouTube"
+  },
+  "extShort": {
+    "message": "NextEp"
+  },
+  "extDesc": {
+    "message": "Binge series on YouTube: muted ads with a mini game, resume where you left off, smart next episode, new-episode alerts."
+  },
+  "cmdAdd": {
+    "message": "Add the open video to My List"
+  },
+  "adBreak": {
+    "message": "🎬 Ad break"
+  },
+  "adBreakPlain": {
+    "message": "Ad break"
+  },
+  "closeGame": {
+    "message": "Close game"
+  },
+  "score": {
+    "message": "Score"
+  },
+  "streak": {
+    "message": "Streak"
+  },
+  "adNote": {
+    "message": "Your show will continue where you left off after the ad"
+  },
+  "nextBefore": {
+    "message": "Next episode in "
+  },
+  "nextAfter": {
+    "message": " s"
+  },
+  "playNow": {
+    "message": "▶ Play now"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "countdownCancelled": {
+    "message": "Countdown cancelled. The video will stop when the episode ends."
+  },
+  "catTrSeries": {
+    "message": "Turkish series"
+  },
+  "catTrFilm": {
+    "message": "Turkish film"
+  },
+  "catWorld": {
+    "message": "Movie"
+  },
+  "catAnim": {
+    "message": "Animation"
+  },
+  "fast": {
+    "message": " fast!"
+  },
+  "points": {
+    "message": "+$P1$ points",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "summary": {
+    "message": "$P1$/$P2$ correct · Best: $P3$ · Your show continues",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "stillWatching": {
+    "message": "“Continue watching?” dismissed. Playback continues."
+  },
+  "resumingAt": {
+    "message": "Resuming where you left off: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "leftAt": {
+    "message": "You stopped this video at $P1$.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumeBtn": {
+    "message": "▶ Resume from there"
+  },
+  "noNext": {
+    "message": "Next episode not found. Stopped so an unrelated video doesn't start."
+  },
+  "seriesAdded": {
+    "message": "Series added to My List ✓"
+  },
+  "videoAdded": {
+    "message": "Added to My List ✓"
+  },
+  "following": {
+    "message": "Following this series. We'll let you know when a new episode arrives 🔔"
+  },
+  "newEpTitle": {
+    "message": "New episode: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "newEpCount": {
+    "message": "$P1$ new episode(s) added. $P2$ episodes in total.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "unitH": {
+    "message": "h"
+  },
+  "unitM": {
+    "message": "min"
+  },
+  "popPanel": {
+    "message": "Dashboard ↗"
+  },
+  "popNow": {
+    "message": "Now"
+  },
+  "popNowEmpty": {
+    "message": "Open a YouTube video to add it to My List or follow the series from here."
+  },
+  "popQuick": {
+    "message": "Quick settings"
+  },
+  "setMute": {
+    "message": "Mute ads"
+  },
+  "setGameShort": {
+    "message": "Ad break game"
+  },
+  "setSkip": {
+    "message": "Auto-press “Skip ad”"
+  },
+  "continueWatching": {
+    "message": "Continue watching"
+  },
+  "reloadTry": {
+    "message": "Reload the page and try again."
+  },
+  "notReady": {
+    "message": "The extension isn't running in this tab yet. Reload the page once."
+  },
+  "addVideo": {
+    "message": "＋ Add video to My List"
+  },
+  "addSeries": {
+    "message": "＋ Add series to My List"
+  },
+  "followBtn": {
+    "message": "🔔 Follow series"
+  },
+  "followingBtn": {
+    "message": "✓ Following (unfollow)"
+  },
+  "unfollowed": {
+    "message": "Unfollowed."
+  },
+  "followOk": {
+    "message": "Following. You'll get a notification for new episodes."
+  },
+  "videoFallback": {
+    "message": "Video"
+  },
+  "dashTitle": {
+    "message": "NextEp — Dashboard"
+  },
+  "syncNote": {
+    "message": "My List and your progress sync with your Chrome account"
+  },
+  "navList": {
+    "message": "My List"
+  },
+  "navSeries": {
+    "message": "My Series"
+  },
+  "navStats": {
+    "message": "Stats"
+  },
+  "navSettings": {
+    "message": "Settings"
+  },
+  "welH": {
+    "message": "Never leave a show halfway."
+  },
+  "welLead": {
+    "message": "NextEp is installed. Now when you watch series and movies on YouTube, ad audio won't bother you, you won't lose your place, and ad breaks turn into a little game."
+  },
+  "welS1": {
+    "message": "Open a series on YouTube"
+  },
+  "welS1d": {
+    "message": "When an episode ends, the extension finds the next episode of the same series and plays it. No unrelated videos."
+  },
+  "welS2": {
+    "message": "Tap the extension icon"
+  },
+  "welS2d": {
+    "message": "Add the video to My List or follow the series."
+  },
+  "welS3": {
+    "message": "Relax when an ad comes"
+  },
+  "welS3d": {
+    "message": "Sound goes off, Guess the Movie from Emoji opens in the corner, and your show resumes when the ad ends."
+  },
+  "gameName": {
+    "message": "Guess the Movie from Emoji"
+  },
+  "explore": {
+    "message": "Explore the dashboard"
+  },
+  "mockCat": {
+    "message": "🎬 Ad break · Animation"
+  },
+  "mockA": {
+    "message": "The Lion King"
+  },
+  "mockB": {
+    "message": "Frozen"
+  },
+  "mockC": {
+    "message": "Coco"
+  },
+  "mockAd": {
+    "message": "Ad · 0:12"
+  },
+  "contLead": {
+    "message": "Videos you left halfway open at the exact second you stopped."
+  },
+  "listLead": {
+    "message": "Series and videos saved for later. To add one, tap the extension icon or press Alt+Shift+L."
+  },
+  "seriesLead": {
+    "message": "Series you follow, in season/episode view. You get a notification when a new episode is added."
+  },
+  "checkNow": {
+    "message": "Check for new episodes now"
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "checkDone": {
+    "message": "Check complete"
+  },
+  "lastCheck": {
+    "message": "Last check: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statsTitle": {
+    "message": "Your watching stats"
+  },
+  "statsWeek": {
+    "message": "You watched $P1$ this week",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statsLead": {
+    "message": "Last 7 days, the ad break game and the badges you've earned."
+  },
+  "last7": {
+    "message": "Last 7 days"
+  },
+  "badgesH": {
+    "message": "Badges"
+  },
+  "shareWeek": {
+    "message": "Copy weekly summary"
+  },
+  "settingsLead": {
+    "message": "Each feature can be turned on or off. Settings sync to your other computers."
+  },
+  "setMuteD": {
+    "message": "Sound returns to its previous level after the ad. Ads are not blocked."
+  },
+  "setGameD": {
+    "message": "A mini game opens in the corner of the player during the ad."
+  },
+  "setSkipD": {
+    "message": "Presses it when YouTube shows the button. It doesn't speed up or hide ads."
+  },
+  "setWatchH": {
+    "message": "Watching"
+  },
+  "setCont": {
+    "message": "Dismiss “Continue watching?”"
+  },
+  "setContD": {
+    "message": "The video won't stop during long sessions."
+  },
+  "setResume": {
+    "message": "Resume where you left off"
+  },
+  "setResumeD": {
+    "message": "When you open a video you left halfway"
+  },
+  "optAsk": {
+    "message": "Ask"
+  },
+  "optAuto": {
+    "message": "Resume automatically"
+  },
+  "optOff": {
+    "message": "Off"
+  },
+  "setNext": {
+    "message": "Smart next episode"
+  },
+  "setNextD": {
+    "message": "Finds the real next episode from the episode number in the title and shows a countdown card at the end. If none is found, it stops so an unrelated video doesn't start."
+  },
+  "setCountdown": {
+    "message": "Countdown length"
+  },
+  "secs": {
+    "message": "$P1$ s",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "setNotifH": {
+    "message": "Notifications and stats"
+  },
+  "setNotif": {
+    "message": "New episode notifications"
+  },
+  "setNotifD": {
+    "message": "Followed series are checked every hour."
+  },
+  "setStats": {
+    "message": "Watching stats"
+  },
+  "setStatsD": {
+    "message": "Data is kept only on this computer."
+  },
+  "setKeysH": {
+    "message": "Shortcuts"
+  },
+  "keyAdd": {
+    "message": "Add video to My List"
+  },
+  "keysNote": {
+    "message": "To change shortcuts, type chrome://extensions/shortcuts in the address bar."
+  },
+  "setDataH": {
+    "message": "Data"
+  },
+  "dataNote": {
+    "message": "All data stays in your browser and your Chrome account and is never sent to any server. The exported file contains your watch history, so don't share it."
+  },
+  "export": {
+    "message": "Export data (.json)"
+  },
+  "wipe": {
+    "message": "Delete all data"
+  },
+  "wipeConfirm": {
+    "message": "Sure? Press again to delete"
+  },
+  "wiped": {
+    "message": "All data deleted"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "contEmpty": {
+    "message": "No unfinished videos yet. They'll appear here once you start watching on YouTube."
+  },
+  "left": {
+    "message": "$P1$ left",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumeAction": {
+    "message": "▶ Continue"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "removed": {
+    "message": "Removed"
+  },
+  "listEmpty": {
+    "message": "My List is empty. Open a video on YouTube and tap “Add to My List” from the extension icon."
+  },
+  "tagSeries": {
+    "message": "Series"
+  },
+  "tagVideo": {
+    "message": "Video"
+  },
+  "watch": {
+    "message": "▶ Watch"
+  },
+  "listRemoved": {
+    "message": "Removed from My List"
+  },
+  "seriesEmpty": {
+    "message": "You're not following any series. Open a series playlist on YouTube and tap “Follow series” from the extension icon."
+  },
+  "epsWatched": {
+    "message": "$P1$/$P2$ episodes watched",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextEpBtn": {
+    "message": "▶ Next episode"
+  },
+  "openList": {
+    "message": "▶ Open playlist"
+  },
+  "unfollowBtn": {
+    "message": "Unfollow"
+  },
+  "epListLater": {
+    "message": "The episode list will appear here once you open the series from its playlist."
+  },
+  "epN": {
+    "message": "Episode $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "watched": {
+    "message": "Watched"
+  },
+  "bgNight": {
+    "message": "Night owl"
+  },
+  "bgNightD": {
+    "message": "Watch after 2 a.m."
+  },
+  "bgMarathon": {
+    "message": "Marathon"
+  },
+  "bgMarathonD": {
+    "message": "Finish 5 episodes in a day"
+  },
+  "bgLoyal": {
+    "message": "Loyal viewer"
+  },
+  "bgLoyalD": {
+    "message": "Watch 7 days in a row"
+  },
+  "bgEmoji": {
+    "message": "Emoji master"
+  },
+  "bgEmojiD": {
+    "message": "Get a 20 streak in the game"
+  },
+  "bgBuff": {
+    "message": "Film buff"
+  },
+  "bgBuffD": {
+    "message": "Guess 100 movies from emoji"
+  },
+  "bgCollector": {
+    "message": "Collector"
+  },
+  "bgCollectorD": {
+    "message": "Add 10 items to My List"
+  },
+  "kWeek": {
+    "message": "Watched, last 7 days"
+  },
+  "kEps": {
+    "message": "Episodes/movies finished"
+  },
+  "kActive": {
+    "message": "Active days"
+  },
+  "kStreak": {
+    "message": "Watching streak"
+  },
+  "kAll": {
+    "message": "Total, last 120 days"
+  },
+  "daysN": {
+    "message": "$P1$ days",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gBest": {
+    "message": "Best break"
+  },
+  "gRight": {
+    "message": "Movies guessed"
+  },
+  "gStreak": {
+    "message": "Longest streak"
+  },
+  "gTotal": {
+    "message": "Total points"
+  },
+  "today": {
+    "message": "Today"
+  },
+  "epsShort": {
+    "message": "$P1$ ep.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "shareText": {
+    "message": "This week I watched $P1$ of series on YouTube and finished $P2$ episodes 🎬 During ad breaks I guessed $P3$ movies from emoji. My best: $P4$ points. #NextEp",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "copied": {
+    "message": "Copied. Paste it anywhere"
+  },
+  "copyFail": {
+    "message": "Couldn't copy"
+  }
+}

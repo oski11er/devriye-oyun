@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     # Chrome eklentisindeki değişiklikler oyun derlemesini tetiklemesin.
-    paths-ignore: ['kesintisiz-izle/**', '.github/workflows/kesintisiz-izle-*.yml', '.github/dependabot.yml']
+    paths-ignore: ['nextep/**', '.github/workflows/nextep-*.yml', '.github/dependabot.yml']
   workflow_dispatch:
 
 permissions:

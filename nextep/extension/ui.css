@@ -1,0 +1,29 @@
+/* NextEp — açık kırmızı, sade ve açık tema */
+:root{color-scheme:light;--bg:#fff6f6;--panel:#ffffff;--line:#f4d9db;--ink:#2b1518;--mut:#7b5e61;--acc:#f2545b;--acc-d:#d93a42;--soft:#ffe6e7;--ok:#1f9d55;--okbg:#e6f6ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Roboto,system-ui,-apple-system,sans-serif}
+a{color:var(--acc-d)}
+button,select,input{font:inherit}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;min-height:40px;font-weight:600}
+button:hover{border-color:var(--acc);color:var(--acc-d)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.pri:hover{background:var(--acc-d);border-color:var(--acc-d);color:#fff}
+button.ghost{background:none;border-color:transparent;color:var(--acc-d)}
+button.ghost:hover{background:var(--soft)}
+button.danger{border-color:#f2b8bb;color:var(--acc-d)}
+button:disabled{opacity:.45;cursor:default}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.brand img{width:28px;height:28px;border-radius:7px}
+.muted{color:var(--mut)}
+.bar{height:5px;border-radius:5px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.switch:last-child{border-bottom:0}
+.switch small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.switch input{appearance:none;width:44px;height:26px;border-radius:26px;background:#e9d3d5;position:relative;flex:none;cursor:pointer;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.switch input:checked{background:var(--acc)}
+.switch input:checked::after{transform:translateX(18px)}
+.empty{color:var(--mut);padding:22px;border:1px dashed var(--line);border-radius:14px;text-align:center;background:var(--panel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

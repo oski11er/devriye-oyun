@@ -1,0 +1,34 @@
+name: NextEp — Sürüm
+
+on:
+  push:
+    tags: ['nextep-v*.*.*']
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: nextep
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nextep/package-lock.json
+      - run: npm ci
+      - name: Etiket ile manifest sürümü aynı mı?
+        run: |
+          V=$(node -p "require('./extension/manifest.json').version")
+          test "nextep-v$V" = "${GITHUB_REF_NAME}" || { echo "Etiket ${GITHUB_REF_NAME}, manifest v$V"; exit 1; }
+      - run: npm run check
+      - run: npm run build
+      - name: GitHub sürümü oluştur
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "NextEp ${GITHUB_REF_NAME#nextep-}" --notes-file CHANGELOG.md

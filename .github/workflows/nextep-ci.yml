@@ -1,0 +1,36 @@
+name: NextEp — CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['nextep/**', '.github/workflows/nextep-*.yml']
+  pull_request:
+    paths: ['nextep/**', '.github/workflows/nextep-*.yml']
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: nextep
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nextep/package-lock.json
+      - run: npm ci
+      - name: Doğrulama, lint ve testler
+        run: npm run check
+      - name: Mağaza paketi
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextep-zip
+          path: nextep/dist/*.zip
+          retention-days: 30

@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /kesintisiz-izle
+    directory: /nextep
     schedule:
       interval: monthly
     # Test/lint araçlarının güncellemeleri tek bir PR'da toplanır.

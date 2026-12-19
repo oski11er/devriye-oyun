@@ -1,0 +1,581 @@
+{
+  "extName": {
+    "message": "NextEp — YouTube Dizi Asistanı"
+  },
+  "extShort": {
+    "message": "NextEp"
+  },
+  "extDesc": {
+    "message": "YouTube'da dizi/film keyfi: sessiz reklam, reklam molası oyunu, kaldığın yerden devam, akıllı sonraki bölüm, yeni bölüm bildirimi."
+  },
+  "cmdAdd": {
+    "message": "Açık videoyu Listem'e ekle"
+  },
+  "adBreak": {
+    "message": "🎬 Reklam molası"
+  },
+  "adBreakPlain": {
+    "message": "Reklam molası"
+  },
+  "closeGame": {
+    "message": "Oyunu kapat"
+  },
+  "score": {
+    "message": "Puan"
+  },
+  "streak": {
+    "message": "Seri"
+  },
+  "adNote": {
+    "message": "Reklam bitince diziniz kaldığı yerden devam edecek"
+  },
+  "nextBefore": {
+    "message": "Sonraki bölüm "
+  },
+  "nextAfter": {
+    "message": " sn içinde"
+  },
+  "playNow": {
+    "message": "▶ Şimdi oynat"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "countdownCancelled": {
+    "message": "Geri sayım iptal edildi. Bölüm bitince video duracak."
+  },
+  "catTrSeries": {
+    "message": "Yerli dizi"
+  },
+  "catTrFilm": {
+    "message": "Yerli film"
+  },
+  "catWorld": {
+    "message": "Yabancı film"
+  },
+  "catAnim": {
+    "message": "Animasyon"
+  },
+  "fast": {
+    "message": " hızlı!"
+  },
+  "points": {
+    "message": "+$P1$ puan",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "summary": {
+    "message": "$P1$/$P2$ doğru · Rekor: $P3$ · Diziniz devam ediyor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      }
+    }
+  },
+  "stillWatching": {
+    "message": "“Devam ediyor musunuz?” uyarısı kapatıldı, izlemeye devam ediliyor."
+  },
+  "resumingAt": {
+    "message": "Kaldığın yerden devam ediliyor: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "leftAt": {
+    "message": "Bu videoyu $P1$’de bırakmıştın.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumeBtn": {
+    "message": "▶ Oradan devam et"
+  },
+  "noNext": {
+    "message": "Sonraki bölüm bulunamadı; alakasız bir video başlamasın diye durduruldu."
+  },
+  "seriesAdded": {
+    "message": "Dizi Listem’e eklendi ✓"
+  },
+  "videoAdded": {
+    "message": "Listem’e eklendi ✓"
+  },
+  "following": {
+    "message": "Dizi takip ediliyor. Yeni bölüm gelince haber vereceğiz 🔔"
+  },
+  "newEpTitle": {
+    "message": "Yeni bölüm: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "newEpCount": {
+    "message": "Listeye $P1$ yeni bölüm eklendi. Toplam $P2$ bölüm.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "unitH": {
+    "message": "sa"
+  },
+  "unitM": {
+    "message": "dk"
+  },
+  "popPanel": {
+    "message": "Panel ↗"
+  },
+  "popNow": {
+    "message": "Şu an"
+  },
+  "popNowEmpty": {
+    "message": "YouTube’da bir video açtığında buradan Listem’e ekleyebilir, diziyi takip edebilirsin."
+  },
+  "popQuick": {
+    "message": "Hızlı ayarlar"
+  },
+  "setMute": {
+    "message": "Reklamda sesi kapat"
+  },
+  "setGameShort": {
+    "message": "Reklam molası oyunu"
+  },
+  "setSkip": {
+    "message": "“Reklamı atla”ya otomatik bas"
+  },
+  "continueWatching": {
+    "message": "İzlemeye devam et"
+  },
+  "reloadTry": {
+    "message": "Sayfayı yenileyip tekrar dene."
+  },
+  "notReady": {
+    "message": "Eklenti bu sekmede henüz çalışmıyor. Sayfayı bir kez yenile."
+  },
+  "addVideo": {
+    "message": "＋ Videoyu Listem’e ekle"
+  },
+  "addSeries": {
+    "message": "＋ Diziyi Listem’e ekle"
+  },
+  "followBtn": {
+    "message": "🔔 Diziyi takip et"
+  },
+  "followingBtn": {
+    "message": "✓ Dizi takip ediliyor (bırak)"
+  },
+  "unfollowed": {
+    "message": "Takip bırakıldı."
+  },
+  "followOk": {
+    "message": "Takip ediliyor. Yeni bölümde bildirim gelecek."
+  },
+  "videoFallback": {
+    "message": "Video"
+  },
+  "dashTitle": {
+    "message": "NextEp — Panel"
+  },
+  "syncNote": {
+    "message": "Listem ve kaldığın yerler Chrome hesabınla senkronlanır"
+  },
+  "navList": {
+    "message": "Listem"
+  },
+  "navSeries": {
+    "message": "Dizilerim"
+  },
+  "navStats": {
+    "message": "İstatistik"
+  },
+  "navSettings": {
+    "message": "Ayarlar"
+  },
+  "welH": {
+    "message": "Dizin yarıda kalmasın."
+  },
+  "welLead": {
+    "message": "NextEp kuruldu. Artık YouTube’da dizi ve film izlerken reklam sesi seni rahatsız etmeyecek, kaldığın yer kaybolmayacak ve reklam molaları küçük bir oyuna dönüşecek."
+  },
+  "welS1": {
+    "message": "YouTube’da bir dizi aç"
+  },
+  "welS1d": {
+    "message": "Bölüm bitince eklenti aynı dizinin bir sonraki bölümünü bulur ve oraya geçer; alakasız video açılmaz."
+  },
+  "welS2": {
+    "message": "Eklenti simgesine tıkla"
+  },
+  "welS2d": {
+    "message": "Videoyu Listem’e ekle ya da diziyi takip et."
+  },
+  "welS3": {
+    "message": "Reklam gelince rahatla"
+  },
+  "welS3d": {
+    "message": "Ses kapanır, köşede Emojiden Film Bul açılır, reklam bitince diziniz kaldığı yerden sürer."
+  },
+  "gameName": {
+    "message": "Emojiden Film Bul"
+  },
+  "explore": {
+    "message": "Paneli keşfet"
+  },
+  "mockCat": {
+    "message": "🎬 Reklam molası · Animasyon"
+  },
+  "mockA": {
+    "message": "Aslan Kral"
+  },
+  "mockB": {
+    "message": "Karlar Ülkesi"
+  },
+  "mockC": {
+    "message": "Coco"
+  },
+  "mockAd": {
+    "message": "Reklam · 0:12"
+  },
+  "contLead": {
+    "message": "Yarım bıraktığın videolar, kaldığın saniyeden açılır."
+  },
+  "listLead": {
+    "message": "Sonra izlemek için ayırdığın diziler ve videolar. Eklemek için eklenti simgesine tıkla ya da Alt+Shift+L kısayolunu kullan."
+  },
+  "seriesLead": {
+    "message": "Takip ettiğin diziler sezon/bölüm görünümünde. Yeni bölüm eklendiğinde bildirim gönderilir."
+  },
+  "checkNow": {
+    "message": "Yeni bölümleri şimdi kontrol et"
+  },
+  "checking": {
+    "message": "Kontrol ediliyor…"
+  },
+  "checkDone": {
+    "message": "Kontrol tamamlandı"
+  },
+  "lastCheck": {
+    "message": "Son kontrol: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statsTitle": {
+    "message": "İzleme istatistiğin"
+  },
+  "statsWeek": {
+    "message": "Bu hafta $P1$ izledin",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statsLead": {
+    "message": "Son 7 gün, reklam molası oyunu ve kazandığın rozetler."
+  },
+  "last7": {
+    "message": "Son 7 gün"
+  },
+  "badgesH": {
+    "message": "Rozetler"
+  },
+  "shareWeek": {
+    "message": "Haftalık özeti kopyala"
+  },
+  "settingsLead": {
+    "message": "Her özellik tek tek açılıp kapatılabilir. Ayarlar diğer bilgisayarlarına da taşınır."
+  },
+  "setMuteD": {
+    "message": "Reklam bitince ses eski seviyesine döner. Reklam engellenmez."
+  },
+  "setGameD": {
+    "message": "Reklam süresince oynatıcının köşesinde mini oyun açılır."
+  },
+  "setSkipD": {
+    "message": "Buton YouTube tarafından gösterildiğinde basar; reklamı hızlandırmaz veya gizlemez."
+  },
+  "setWatchH": {
+    "message": "İzleme"
+  },
+  "setCont": {
+    "message": "“Devam ediyor musunuz?” uyarısını kapat"
+  },
+  "setContD": {
+    "message": "Uzun izlemelerde video durmaz."
+  },
+  "setResume": {
+    "message": "Kaldığın yerden devam"
+  },
+  "setResumeD": {
+    "message": "Daha önce yarım bıraktığın bir videoyu açtığında"
+  },
+  "optAsk": {
+    "message": "Sor"
+  },
+  "optAuto": {
+    "message": "Otomatik devam et"
+  },
+  "optOff": {
+    "message": "Kapalı"
+  },
+  "setNext": {
+    "message": "Akıllı sonraki bölüm"
+  },
+  "setNextD": {
+    "message": "Başlıktaki bölüm numarasına göre gerçek sonraki bölümü bulur, bölüm sonunda geri sayım kartı gösterir. Bulamazsa alakasız video başlamasın diye durdurur."
+  },
+  "setCountdown": {
+    "message": "Geri sayım süresi"
+  },
+  "secs": {
+    "message": "$P1$ sn",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "setNotifH": {
+    "message": "Bildirim ve istatistik"
+  },
+  "setNotif": {
+    "message": "Yeni bölüm bildirimi"
+  },
+  "setNotifD": {
+    "message": "Takip ettiğin diziler saatte bir kontrol edilir."
+  },
+  "setStats": {
+    "message": "İzleme istatistiği"
+  },
+  "setStatsD": {
+    "message": "Veriler yalnızca bu bilgisayarda tutulur."
+  },
+  "setKeysH": {
+    "message": "Kısayollar"
+  },
+  "keyAdd": {
+    "message": "Videoyu Listem’e ekle"
+  },
+  "keysNote": {
+    "message": "Kısayolları değiştirmek için adres çubuğuna chrome://extensions/shortcuts yaz."
+  },
+  "setDataH": {
+    "message": "Veriler"
+  },
+  "dataNote": {
+    "message": "Tüm veriler senin tarayıcında ve Chrome hesabında durur, hiçbir sunucuya gönderilmez. Dışa aktarılan dosya izleme geçmişini içerir; kimseyle paylaşma."
+  },
+  "export": {
+    "message": "Verileri dışa aktar (.json)"
+  },
+  "wipe": {
+    "message": "Tüm verileri sil"
+  },
+  "wipeConfirm": {
+    "message": "Emin misin? Silmek için tekrar bas"
+  },
+  "wiped": {
+    "message": "Tüm veriler silindi"
+  },
+  "saved": {
+    "message": "Kaydedildi"
+  },
+  "contEmpty": {
+    "message": "Henüz yarım kalan bir video yok. YouTube’da izlemeye başladığında burada görünecek."
+  },
+  "left": {
+    "message": "$P1$ kaldı",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "resumeAction": {
+    "message": "▶ Devam et"
+  },
+  "remove": {
+    "message": "Kaldır"
+  },
+  "removed": {
+    "message": "Kaldırıldı"
+  },
+  "listEmpty": {
+    "message": "Listem boş. YouTube’da bir video açıp eklenti simgesinden “Listem’e ekle”ye bas."
+  },
+  "tagSeries": {
+    "message": "Dizi"
+  },
+  "tagVideo": {
+    "message": "Video"
+  },
+  "watch": {
+    "message": "▶ İzle"
+  },
+  "listRemoved": {
+    "message": "Listem’den çıkarıldı"
+  },
+  "seriesEmpty": {
+    "message": "Takip ettiğin dizi yok. YouTube’da bir dizinin oynatma listesini aç, eklenti simgesinden “Diziyi takip et”e bas."
+  },
+  "epsWatched": {
+    "message": "$P1$/$P2$ bölüm izlendi",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextEpBtn": {
+    "message": "▶ Sıradaki bölüm"
+  },
+  "openList": {
+    "message": "▶ Listeyi aç"
+  },
+  "unfollowBtn": {
+    "message": "Takibi bırak"
+  },
+  "epListLater": {
+    "message": "Bölüm listesi, diziyi oynatma listesinden bir kez açtığında burada görünecek."
+  },
+  "epN": {
+    "message": "Bölüm $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "watched": {
+    "message": "İzlendi"
+  },
+  "bgNight": {
+    "message": "Gece kuşu"
+  },
+  "bgNightD": {
+    "message": "Gece 02:00’den sonra izle"
+  },
+  "bgMarathon": {
+    "message": "Maraton"
+  },
+  "bgMarathonD": {
+    "message": "Bir günde 5 bölüm bitir"
+  },
+  "bgLoyal": {
+    "message": "Sadık izleyici"
+  },
+  "bgLoyalD": {
+    "message": "7 gün üst üste izle"
+  },
+  "bgEmoji": {
+    "message": "Emoji ustası"
+  },
+  "bgEmojiD": {
+    "message": "Oyunda 20’lik seri yap"
+  },
+  "bgBuff": {
+    "message": "Film kurdu"
+  },
+  "bgBuffD": {
+    "message": "100 filmi emojiden bil"
+  },
+  "bgCollector": {
+    "message": "Koleksiyoncu"
+  },
+  "bgCollectorD": {
+    "message": "Listem’e 10 şey ekle"
+  },
+  "kWeek": {
+    "message": "Son 7 gün izleme"
+  },
+  "kEps": {
+    "message": "Bitirilen bölüm/film"
+  },
+  "kActive": {
+    "message": "Aktif gün"
+  },
+  "kStreak": {
+    "message": "İzleme serisi"
+  },
+  "kAll": {
+    "message": "Son 120 gün toplam"
+  },
+  "daysN": {
+    "message": "$P1$ gün",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "gBest": {
+    "message": "En iyi mola"
+  },
+  "gRight": {
+    "message": "Bilinen film"
+  },
+  "gStreak": {
+    "message": "En uzun seri"
+  },
+  "gTotal": {
+    "message": "Toplam puan"
+  },
+  "today": {
+    "message": "Bugün"
+  },
+  "epsShort": {
+    "message": "$P1$ b.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "shareText": {
+    "message": "Bu hafta YouTube’da $P1$ dizi izledim, $P2$ bölüm bitirdim 🎬 Reklam molalarında $P3$ filmi emojiden bildim, rekorum $P4$ puan. #NextEp",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      },
+      "p3": {
+        "content": "$3"
+      },
+      "p4": {
+        "content": "$4"
+      }
+    }
+  },
+  "copied": {
+    "message": "Kopyalandı, istediğin yere yapıştır"
+  },
+  "copyFail": {
+    "message": "Kopyalanamadı"
+  }
+}

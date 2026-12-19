@@ -1,0 +1,17 @@
+body{width:340px;padding:0;background:var(--bg)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+header .brand{color:var(--acc-d);font-size:17px}
+main{padding:12px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+h2{font-size:12px;font-weight:700;color:var(--mut);margin:0 0 8px;text-transform:none}
+.now-title{font-weight:700;line-height:1.3;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acts{display:grid;gap:6px;margin-top:10px}
+.acts button{text-align:left}
+.cont a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:6px;border-radius:10px}
+.cont a:hover{background:var(--soft)}
+.cont img{width:72px;height:40px;object-fit:cover;border-radius:6px;flex:none;background:#2b1518}
+.cont span{font-size:13px;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont .bar{margin-top:4px}
+#msg{font-size:13px;color:var(--ok);min-height:18px;margin-top:6px;font-weight:600}
+.switch{padding:8px 0;font-weight:600}
+.grow{flex:1;min-width:0}
