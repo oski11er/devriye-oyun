@@ -496,7 +496,7 @@
     const eps = [], ids = new Set();
     items.forEach(it => {
       const a = it.querySelector(C.itemLink);
-      let id = null;
+      let id;
       try { id = a && new URL(a.href, location.href).searchParams.get('v'); } catch (e) { id = null; }
       if (K.isVid(id) && !ids.has(id)) {
         ids.add(id);

@@ -46,7 +46,7 @@ Edge'de aynı adımlar `edge://extensions` üzerinden yapılır.
 ## Geliştirme
 
 ```bash
-npm ci            # yalnızca test/lint araçları; eklentinin kendisinin bağımlılığı yok
+npm ci            # Node 22+; yalnızca test/lint araçları, eklentinin kendisinin bağımlılığı yok
 npm run check     # manifest + güvenlik doğrulaması, lint, testler
 npm run build     # dist/kesintisiz-izle-vX.Y.Z.zip
 ```

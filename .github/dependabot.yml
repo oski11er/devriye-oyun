@@ -3,4 +3,8 @@ updates:
   - package-ecosystem: npm
     directory: /kesintisiz-izle
     schedule:
-      interval: weekly
+      interval: monthly
+    # Test/lint araçlarının güncellemeleri tek bir PR'da toplanır.
+    groups:
+      gelistirme-araclari:
+        patterns: ['*']

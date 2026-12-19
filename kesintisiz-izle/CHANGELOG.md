@@ -22,6 +22,7 @@
 - GitHub deposu yapısı: CI (doğrulama, lint, test, paket), etikete bağlı otomatik sürüm, CodeQL, Dependabot.
 - `scripts/validate.mjs`: manifest ve kaynak kod güvenlik denetimi.
 - Arka plan için yeni testler; toplam 40'tan fazla test.
+- Geliştirme araçları güncel sürümlerde (ESLint 10, jsdom 31); Dependabot güncellemeleri aylık tek PR.
 
 ## 1.0.0 — 2026-12-19
 
