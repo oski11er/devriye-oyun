@@ -5,12 +5,21 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
 const store = d => ({ _d: d, get: async k => { if (k == null) return { ...d }; if (typeof k === 'string') return k in d ? { [k]: d[k] } : {}; const o = {}; k.forEach(x => { if (x in d) o[x] = d[x]; }); return o; }, set: async o => Object.assign(d, o), remove: async k => { [].concat(k).forEach(x => delete d[x]); } });
 const sync = { settings: { notify: true }, 'F:PL1': { id: 'PL1', title: 'Dizi', channel: 'K', added: 1, watched: [] } };
 const local = { 'known:PL1': ['AAAAAAAAAAA'] };
-const notes = []; const opened = []; let onMsg, onClick; let feedOk = true;
+const notes = []; const opened = []; const searched = []; let onMsg, onClick; let feedOk = true;
 const feed = '<feed><entry><yt:videoId>AAAAAAAAAAA</yt:videoId><title>Bölüm 1</title></entry><entry><yt:videoId>BBBBBBBBBBB</yt:videoId><title>Bölüm 2 &amp; Final</title></entry><entry><yt:videoId>"><script></yt:videoId><title>kötü</title></entry></feed>';
 const ctx = {
   console, setTimeout, clearTimeout, AbortController, URL,
   fetch: async url => {
     if (url.includes('/feeds/')) return feedOk ? { ok: true, headers: { get: () => null }, text: async () => feed } : { ok: false, status: 404, headers: { get: () => null } };
+    if (url.includes('/results?')) {
+      searched.push(url);
+      const data = { contents: { list: [
+        { videoRenderer: { videoId: 'TTTTTTTTTTT', title: { runs: [{ text: 'Kurtlar Vadisi Pusu 2. Bölüm Fragmanı' }] }, ownerText: { runs: [{ text: 'KV' }] } } },
+        { videoRenderer: { videoId: 'UUUUUUUUUUU', title: { runs: [{ text: 'Arka Sokaklar 2. Bölüm' }] } } },
+        { lockupViewModel: { contentId: 'NNNNNNNNNNN', contentType: 'LOCKUP_CONTENT_TYPE_VIDEO', metadata: { lockupMetadataViewModel: { title: { content: 'Kurtlar Vadisi Pusu 2. Bölüm' } } } } }
+      ] } };
+      return { ok: true, headers: { get: () => null }, text: async () => '<script>var ytInitialData = ' + JSON.stringify(data) + ';</script>' };
+    }
     return { ok: true, headers: { get: () => null }, text: async () => '"numVideosText":{"runs":[{"text":"2"}' };
   },
   chrome: {
@@ -40,5 +49,12 @@ const ask = (m, sender) => new Promise(r => { const ret = onMsg(m, sender, r); i
   ok(local['backoff:PL1'] && local['backoff:PL1'].fails === 1, 'feed error records backoff');
   feedOk = true; await ask({ cmd: 'checkNow' }, { id: 'me', url: 'chrome-extension://me/dashboard.html' });
   ok(!local['backoff:PL1'], 'backoff cleared after success');
+  const yt = { id: 'me', url: 'https://www.youtube.com/watch?v=AAAAAAAAAAA', tab: { id: 7 } };
+  const nx = await ask({ cmd: 'findNext', title: 'Kurtlar Vadisi Pusu 1. Bölüm', channel: 'KV' }, yt);
+  ok(nx && nx.id === 'NNNNNNNNNNN', 'search finds real episode 2 (trailer and other series skipped): ' + JSON.stringify(nx));
+  ok(searched.length === 1 && decodeURIComponent(searched[0]).includes('kurtlar vadisi pusu 2. bölüm'), 'search query built from series + next episode');
+  ok(await ask({ cmd: 'findNext', title: 'x 1. Bölüm' }, yt) === null, 'per-tab rate limit');
+  ok(await ask({ cmd: 'findNext', title: 'Kurtlar Vadisi Pusu 1. Bölüm' }, { id: 'me', url: 'https://evil.example/', tab: { id: 8 } }) === 'ignored', 'findNext from non-YouTube page rejected');
+  ok(await ask({ cmd: 'findNext', title: 'a'.repeat(400) }, { ...yt, tab: { id: 9 } }) === 'ignored', 'oversized title rejected');
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })();

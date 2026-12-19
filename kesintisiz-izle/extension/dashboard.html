@@ -31,8 +31,8 @@
         <h1>Dizin yarıda kalmasın.</h1>
         <p class="lead">Kesintisiz İzle kuruldu. Artık YouTube’da dizi ve film izlerken reklam sesi seni rahatsız etmeyecek, kaldığın yer kaybolmayacak ve reklam molaları küçük bir oyuna dönüşecek.</p>
         <div class="steps">
-          <div class="step"><span>1</span><div><b>YouTube’da bir dizi aç</b><span class="muted">Oynatma listesinden izlersen bölümler, geri sayım ve takip özellikleri devreye girer.</span></div></div>
-          <div class="step"><span>2</span><div><b>Eklenti simgesine tıkla</b><span class="muted">Videoyu Listem’e ekle, diziyi takip et ya da uyku zamanlayıcıyı kur.</span></div></div>
+          <div class="step"><span>1</span><div><b>YouTube’da bir dizi aç</b><span class="muted">Bölüm bitince eklenti aynı dizinin bir sonraki bölümünü bulur ve oraya geçer; alakasız video açılmaz.</span></div></div>
+          <div class="step"><span>2</span><div><b>Eklenti simgesine tıkla</b><span class="muted">Videoyu Listem’e ekle ya da diziyi takip et.</span></div></div>
           <div class="step"><span>3</span><div><b>Reklam gelince rahatla</b><span class="muted">Ses kapanır, köşede Emojiden Film Bul açılır, reklam bitince diziniz kaldığı yerden sürer.</span></div></div>
         </div>
         <p class="mt20"><button class="pri" id="goStart">Paneli keşfet</button></p>
@@ -89,7 +89,7 @@
       <label class="switch"><span>“Devam ediyor musunuz?” uyarısını kapat<small>Uzun izlemelerde video durmaz.</small></span><input type="checkbox" data-k="autoContinue"></label>
       <div class="field"><span>Kaldığın yerden devam<small>Daha önce yarım bıraktığın bir videoyu açtığında</small></span>
         <select id="resume"><option value="ask">Sor</option><option value="auto">Otomatik devam et</option><option value="off">Kapalı</option></select></div>
-      <label class="switch"><span>Sonraki bölüm geri sayımı<small>Oynatma listesinde bölüm sonunda geri sayım kartı gösterir.</small></span><input type="checkbox" data-k="nextCountdown"></label>
+      <label class="switch"><span>Akıllı sonraki bölüm<small>Başlıktaki bölüm numarasına göre gerçek sonraki bölümü bulur, bölüm sonunda geri sayım kartı gösterir. Bulamazsa alakasız video başlamasın diye durdurur.</small></span><input type="checkbox" data-k="nextCountdown"></label>
       <div class="field"><span>Geri sayım süresi</span>
         <select id="countdownSec"><option value="5">5 sn</option><option value="10">10 sn</option><option value="15">15 sn</option><option value="20">20 sn</option></select></div>
     </div>
@@ -101,7 +101,6 @@
     <div class="box">
       <h2>Kısayollar</h2>
       <div class="field"><span>Videoyu Listem’e ekle</span><b>Alt+Shift+L</b></div>
-      <div class="field"><span>Bu bölüm bitince durdur</span><b>Alt+Shift+S</b></div>
       <p class="muted note">Kısayolları değiştirmek için adres çubuğuna chrome://extensions/shortcuts yaz.</p>
     </div>
     <div class="box">

@@ -26,5 +26,7 @@ globalThis.KI_CONFIG = Object.freeze({
   panelSelected: 'ytd-watch-flexy ytd-playlist-panel-renderer ytd-playlist-panel-video-renderer[selected]',
   panelTitle: 'ytd-watch-flexy ytd-playlist-panel-renderer #header-description h3 a, ytd-watch-flexy ytd-playlist-panel-renderer .title',
   itemLink: 'a#wc-endpoint, a#thumbnail',
-  itemTitle: '#video-title'
+  itemTitle: '#video-title',
+  // Sağ sütundaki önerilen videolar (eski ve yeni YouTube düzenleri)
+  related: '#secondary a[href*="/watch?v="], ytd-watch-next-secondary-results-renderer a[href*="/watch?v="]'
 });

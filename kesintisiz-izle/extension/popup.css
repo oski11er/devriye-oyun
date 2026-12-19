@@ -5,8 +5,6 @@ h2{font-size:12px;font-weight:700;color:var(--mut);margin:0 0 8px}
 .now-title{font-weight:700;line-height:1.3;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .acts{display:grid;gap:6px;margin-top:10px}
 .acts button{text-align:left}
-#sleepState{font-size:13px;margin-top:8px;color:var(--mut)}
-#sleepState b{color:var(--acc)}
 .cont a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:6px 0}
 .cont img{width:72px;height:40px;object-fit:cover;border-radius:6px;flex:none;background:#000}
 .cont span{font-size:13px;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

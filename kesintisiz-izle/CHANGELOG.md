@@ -1,5 +1,20 @@
 # Değişiklik günlüğü
 
+## 1.2.0 — 2026-12-19
+
+Telefonda yapılan ilk gerçek testin geri bildirimine göre.
+
+### Değişti
+- **Akıllı sonraki bölüm:** Geri sayım kartı artık oynatma listesi gerektirmiyor. Eklenti başlıktan dizi adını ve bölüm numarasını okur ("1. Bölüm", "Bölüm 12", "2. Sezon 5. Bölüm", "S01E05", "Episode 7"), aynı dizinin bir sonraki bölümünü önce oynatma listesinde ve önerilerde, sonra YouTube aramasında bulur ve doğrudan oraya geçer.
+- Fragman, özet, kamera arkası ve başka dizilerin bölümleri seçilmez. Sonraki bölüm bulunamazsa alakasız bir video başlamasın diye video durdurulur.
+- Önceki sürümde liste dışında izlenen bölümlerde kart hiç çıkmıyordu ve YouTube'un "sonraki" butonu alakasız video açabiliyordu; düzeltildi.
+
+### Kaldırıldı
+- Uyku zamanlayıcı ve `Alt+Shift+S` kısayolu (YouTube'da zaten var).
+
+### Güvenlik
+- Yeni `findNext` mesajı yalnızca YouTube sekmelerinden, sınırlı başlık uzunluğu ve sekme başına hız sınırıyla kabul edilir; arama çerezsiz yapılır.
+
 ## 1.1.0 — 2026-12-19
 
 ### Güçlendirme (araştırmaya dayalı)

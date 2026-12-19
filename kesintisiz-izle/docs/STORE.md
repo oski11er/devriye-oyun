@@ -4,7 +4,7 @@
 Kesintisiz İzle — YouTube Dizi Asistanı
 
 ## Kısa açıklama (en fazla 132 karakter)
-YouTube'da dizi/film keyfi: sessiz reklam, reklam molası oyunu, kaldığın yerden devam, uyku zamanlayıcı, yeni bölüm bildirimi.
+YouTube'da dizi/film keyfi: sessiz reklam, reklam molası oyunu, kaldığın yerden devam, akıllı sonraki bölüm, yeni bölüm bildirimi.
 
 ## Kategori
 Eğlence
@@ -22,17 +22,14 @@ Reklam süresince oynatıcının köşesinde küçük bir oyun açılır: emojil
 ▶️ KALDIĞIN YERDEN DEVAM
 Yarım bıraktığın videoyu tekrar açtığında kaldığın saniyeden devam etmeyi önerir.
 
-⏭️ SONRAKİ BÖLÜM GERİ SAYIMI
-Oynatma listesinde bölüm biterken "Sonraki bölüm 10 sn içinde" kartı çıkar. İstersen hemen geç, istersen iptal et.
+⏭️ AKILLI SONRAKİ BÖLÜM
+Kurtlar Vadisi Pusu 1. Bölüm bitince 2. Bölüm'e geçer: eklenti başlıktan bölüm numarasını okur ve aynı dizinin gerçek sonraki bölümünü bulur. Fragman veya alakasız bir video açılmaz.
 
 📺 SEZON / BÖLÜM EKRANI
 Takip ettiğin dizilerin bölümlerini izlendi, yarım ve yeni olarak tek ekranda gör.
 
 📌 LİSTEM
 Sonra izlemek istediğin dizi ve videoları tek tıkla kaydet.
-
-🌙 UYKU ZAMANLAYICI
-"Bu bölüm bitince" veya 15/30/60 dakika sonra video kendiliğinden durur.
 
 🔔 YENİ BÖLÜM BİLDİRİMİ
 Takip ettiğin diziye yeni bölüm eklendiğinde haber verir.
@@ -46,7 +43,7 @@ Listem, kaldığın yerler ve ayarların Chrome hesabınla diğer bilgisayarlar�
 🔒 GİZLİLİK
 Hesap açman gerekmez. Verilerin yalnızca tarayıcında ve Chrome hesabında durur, hiçbir sunucuya gönderilmez.
 
-Klavye kısayolları: Alt+Shift+L (Listem'e ekle), Alt+Shift+S (bölüm bitince durdur)
+Klavye kısayolu: Alt+Shift+L (Listem'e ekle)
 
 ## Tek amaç beyanı (Single purpose)
 YouTube'da dizi ve film izleme deneyimini kesintisiz hâle getirmek: reklam sırasında sesi kapatmak ve bekleme süresini mini oyunla değerlendirmek, kaldığı yeri hatırlamak, bölümler arasında geçişi ve takibi kolaylaştırmak.
@@ -57,7 +54,7 @@ YouTube'da dizi ve film izleme deneyimini kesintisiz hâle getirmek: reklam sır
 - **alarms**: Takip edilen dizilerde yeni bölüm olup olmadığını saatte bir kontrol etmek için.
 - **notifications**: Takip edilen diziye yeni bölüm eklendiğinde kullanıcıya bildirim göstermek için.
 - **activeTab**: Kullanıcı eklenti simgesine veya kısayola bastığında açık YouTube sekmesindeki videoyu Listem'e eklemek için.
-- **Ana makine izni (https://www.youtube.com/*)**: YouTube oynatıcısında reklam sırasında sesi kapatmak, mini oyunu, geri sayım ve devam kartlarını göstermek ve takip edilen oynatma listelerinin herkese açık RSS akışını okumak için.
+- **Ana makine izni (https://www.youtube.com/*)**: YouTube oynatıcısında reklam sırasında sesi kapatmak, mini oyunu, geri sayım ve devam kartlarını göstermek, sonraki bölümü YouTube aramasında bulmak (çerez gönderilmeden) ve takip edilen oynatma listelerinin herkese açık RSS akışını okumak için.
 - **Uzaktan kod**: Kullanılmıyor. Tüm kod eklenti paketinin içindedir.
 
 ## Veri kullanımı beyanı
@@ -65,6 +62,6 @@ YouTube'da dizi ve film izleme deneyimini kesintisiz hâle getirmek: reklam sır
 - Veriler satılmaz, üçüncü kişilere aktarılmaz, eklentinin tek amacı dışında kullanılmaz, kredi değerliliği veya borç verme amacıyla kullanılmaz.
 
 ## Görseller (hazırlanması gerekenler)
-- Ekran görüntüsü 1280×800: (1) reklam sırasında Emojiden Film Bul, (2) sonraki bölüm geri sayımı, (3) Dizilerim bölüm ekranı, (4) İstatistik ve rozetler, (5) popup ve uyku zamanlayıcı
+- Ekran görüntüsü 1280×800: (1) reklam sırasında Emojiden Film Bul, (2) sonraki bölüm geri sayımı, (3) Dizilerim bölüm ekranı, (4) İstatistik ve rozetler, (5) popup ve Listem
 - Küçük tanıtım görseli 440×280
 - İkon 128×128: `icons/icon128.png`

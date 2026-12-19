@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Kesintisiz İzle — YouTube Dizi Asistanı",
   "short_name": "Kesintisiz İzle",
-  "version": "1.1.0",
-  "description": "YouTube'da dizi/film keyfi: sessiz reklam, reklam molası oyunu, kaldığın yerden devam, uyku zamanlayıcı, yeni bölüm bildirimi.",
+  "version": "1.2.0",
+  "description": "YouTube'da dizi/film keyfi: sessiz reklam, reklam molası oyunu, kaldığın yerden devam, akıllı sonraki bölüm, yeni bölüm bildirimi.",
   "minimum_chrome_version": "110",
   "icons": {
     "16": "icons/icon16.png",
@@ -24,12 +24,26 @@
   "background": {
     "service_worker": "src/background.js"
   },
-  "permissions": ["storage", "alarms", "notifications", "activeTab"],
-  "host_permissions": ["https://www.youtube.com/*"],
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["src/config.js", "src/storage.js", "src/questions.js", "src/content.js"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/config.js",
+        "src/storage.js",
+        "src/questions.js",
+        "src/content.js"
+      ],
       "run_at": "document_idle",
       "all_frames": false
     }
@@ -39,12 +53,10 @@
   },
   "commands": {
     "add-to-list": {
-      "suggested_key": { "default": "Alt+Shift+L" },
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
       "description": "Açık videoyu Listem'e ekle"
-    },
-    "sleep-episode": {
-      "suggested_key": { "default": "Alt+Shift+S" },
-      "description": "Uyku zamanlayıcı: bu bölüm bitince durdur"
     }
   }
 }

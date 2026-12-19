@@ -26,17 +26,9 @@
 
   // ---------------------------------------------------------------- ayarlar
   let S = Object.assign({}, K.DEF_SETTINGS);
-  let sleep = null;
   K.settings().then(s => { S = s; });
-  const cleanSleep = v => (v && (v.mode === 'episode' || (v.mode === 'time' && typeof v.until === 'number')) ? v : null);
-  chrome.storage.local.get('sleep').then(r => { sleep = cleanSleep(r.sleep); });
   chrome.storage.onChanged.addListener((ch, area) => {
     if (area === 'sync' && ch.settings) S = K.cleanSettings(ch.settings.newValue);
-    if (area === 'local' && ch.sleep) {
-      sleep = cleanSleep(ch.sleep.newValue);
-      if (sleep && sleep.mode === 'episode' && vid) toast('Uyku zamanlayıcı: bu bölüm bitince duracak 🌙');
-      if (sleep && sleep.mode === 'time' && vid) toast('Uyku zamanlayıcı: ' + new Date(sleep.until).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + '’de duracak 🌙');
-    }
   });
 
   // Kullanıcının son etkileşimi: kendi yaptığı değişiklikleri otomatik işlemlerden ayırmak için.
@@ -128,7 +120,7 @@
         h('span', { id: 'tmsg' }),
         h('button', { class: 'pri', id: 'tbtn', hidden: true }))
     );
-    R.getElementById('nplay').onclick = () => { hideNext(); clickNext(); };
+    R.getElementById('nplay').onclick = () => goNext();
     R.getElementById('ncancel').onclick = () => {
       nextCancelled = true; hideNext();
       toast('Geri sayım iptal edildi. Bölüm bitince video duracak.');
@@ -267,24 +259,49 @@
   const panelTitle = () => $(C.panelTitle)?.textContent?.trim() || '';
   const visible = n => !!n && n.getClientRects().length > 0;
 
-  function nextTitle() {
-    const sel = $(C.panelSelected);
-    let nx = sel ? sel.nextElementSibling : null;
-    while (nx && nx.tagName !== sel.tagName) nx = nx.nextElementSibling;
-    return nx ? (nx.querySelector(C.itemTitle)?.textContent?.trim() || '') : '';
+  // Sonraki bölüme git: YouTube'un "sonraki" butonu liste yoksa alakasız bir video açtığı için
+  // doğrudan bulunan bölümün adresine gidilir.
+  function goTo(url) {
+    if (!url) return;
+    const a = h('a', { href: url, hidden: true });
+    document.body.append(a);
+    a.click();
+    a.remove();
   }
-  function clickNext() {
-    const b = $(C.nextBtn);
-    if (b) { b.click(); return; }
-    const sel = $(C.panelSelected);
-    const a = sel?.nextElementSibling?.querySelector(C.itemLink);
-    if (a) a.click();
+
+  // Sayfadaki adaylar: oynatma listesi paneli ve sağ sütundaki öneriler.
+  function pageCandidates() {
+    const out = [];
+    if (listId) {
+      for (const it of document.querySelectorAll(C.panelItems)) {
+        const a = it.querySelector(C.itemLink);
+        let id;
+        try { id = a && new URL(a.href, location.href).searchParams.get('v'); } catch (e) { id = null; }
+        const title = it.querySelector(C.itemTitle)?.textContent?.trim() || '';
+        if (K.isVid(id) && id !== vid && title) out.push({ id, title: K.cut(title, 150), list: listId, source: 'playlist' });
+      }
+    }
+    const best = new Map();
+    for (const a of document.querySelectorAll(C.related)) {
+      let id;
+      try { id = new URL(a.href, location.href).searchParams.get('v'); } catch (e) { id = null; }
+      if (!K.isVid(id) || id === vid) continue;
+      const title = (a.getAttribute('title') || a.querySelector('#video-title')?.textContent ||
+        a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!title) continue;
+      const prev = best.get(id);
+      if (!prev || (K.parseEpisode(title) && !K.parseEpisode(prev))) best.set(id, title);
+      if (best.size > 120) break;
+    }
+    for (const [id, title] of best) out.push({ id, title: K.cut(title, 150), source: 'related' });
+    return out;
   }
 
   // ---------------------------------------------------------------- durum
   let vid = null, listId = null, navAt = 0, inAd = false, adSt = null;
   let resumeDone = false, nextCancelled = false, endedAt = 0, epCaptured = false, doneMarked = false;
-  let lastTick = now(), lastPosLocal = 0, lastSync = now(), lastFlush = now(), sleepFired = 0;
+  let curEp = null, nextEp = null, nextState = 'idle', navigating = false;
+  let lastTick = now(), lastPosLocal = 0, lastSync = now(), lastFlush = now();
   let posLocal = {};
   const pend = { sec: 0, eps: 0, night: false };
   const epCounted = new Set();
@@ -297,6 +314,7 @@
       flushPos();
       vid = nv; navAt = now();
       resumeDone = false; nextCancelled = false; endedAt = 0; epCaptured = false; doneMarked = false;
+      curEp = null; nextEp = null; nextState = 'idle'; navigating = false;
       hideNext();
     }
     const l = vid ? p.get('list') : null;
@@ -439,52 +457,63 @@
     } catch (e) { /* yoksay */ }
   }
 
-  // ---------------------------------------------------------------- sonraki bölüm geri sayımı
+  // ---------------------------------------------------------------- sonraki bölüm
+  // Başlıktan dizi adı ve bölüm numarası okunur (ör. "Kurtlar Vadisi Pusu 1. Bölüm"), önce sayfadaki
+  // liste ve önerilerde, bulunamazsa YouTube aramasında aynı dizinin bir sonraki bölümü aranır.
+  // Gerçek sonraki bölüm bulunamazsa alakasız bir videoya geçilmez.
+  async function findNext() {
+    if (nextState !== 'idle' || !S.nextCountdown || now() - navAt < 3000) return;
+    nextState = 'searching';
+    const forVid = vid;
+    const title = curTitle(), channel = curChannel();
+    curEp = K.parseEpisode(title);
+    if (!curEp) { nextState = 'none'; return; }
+    let found = K.pickNextEpisode(curEp, pageCandidates(), channel);
+    if (!found) {
+      try {
+        const r = await chrome.runtime.sendMessage({ cmd: 'findNext', title, channel });
+        if (r && K.isVid(r.id)) found = { id: r.id, title: K.cut(r.title, 150), source: 'search' };
+      } catch (e) { /* arka plana ulaşılamadı */ }
+    }
+    if (forVid !== vid) return; // bu sırada başka videoya geçildi
+    nextEp = found || null;
+    nextState = nextEp ? 'found' : 'none';
+  }
+
+  function goNext() {
+    if (!nextEp || navigating) return;
+    navigating = true;
+    hideNext();
+    goTo(K.watchUrl(nextEp.id, nextEp.list));
+  }
+
   function countdown(v) {
     const n = el('next');
     if (!n) return;
     const rem = v.duration - v.currentTime;
-    const sleepEp = sleep && sleep.mode === 'episode';
-    const show = !!listId && S.nextCountdown && !sleepEp && !nextCancelled && isFinite(rem) &&
-      v.duration >= 120 && rem <= S.countdownSec && rem > 0.4 && !v.paused;
+    const near = isFinite(rem) && v.duration >= 120 && rem <= S.countdownSec && rem > 0.4;
+    const show = S.nextCountdown && nextState === 'found' && !nextCancelled && near && !v.paused;
     if (show) {
       n.hidden = false;
       el('nsec').textContent = Math.ceil(rem);
-      el('nname').textContent = nextTitle();
+      el('nname').textContent = nextEp.title;
     } else if (!n.hidden) n.hidden = true;
-    // İptal edildiyse bölümün sonunda durdur (YouTube'un otomatik geçişinden önce).
-    if (nextCancelled === true && isFinite(rem) && rem < 0.6 && !v.paused) {
-      v.pause();
-      nextCancelled = 'done';
+    if (!isFinite(rem) || rem >= 0.8 || v.paused || !S.nextCountdown) return;
+    if (nextCancelled === true) {
+      // İptal edildi: bölümün sonunda dur (YouTube'un otomatik oynatmasından önce).
+      v.pause(); nextCancelled = 'done';
+    } else if (!nextCancelled && nextState === 'found') {
+      goNext();
+    } else if (!nextCancelled && nextState === 'none' && curEp) {
+      // Bir dizi bölümü bitti ama sonraki bölüm bulunamadı: alakasız video başlamasın.
+      v.pause(); nextCancelled = 'done';
+      toast('Sonraki bölüm bulunamadı; alakasız bir video başlamasın diye durduruldu.', null, null, 8000);
     }
   }
   function endFallback(v) {
-    // Oynatma listesinde bölüm bitti ama YouTube sıradakine geçmediyse biz geçelim.
-    if (!listId || !S.nextCountdown || nextCancelled || !v.ended || (sleep && sleep.mode === 'episode')) {
-      endedAt = 0; return;
-    }
+    if (!v.ended || nextCancelled || nextState !== 'found') { endedAt = 0; return; }
     if (!endedAt) endedAt = now();
-    else if (now() - endedAt > 2500) { endedAt = now() + 60000; clickNext(); }
-  }
-
-  // ---------------------------------------------------------------- uyku zamanlayıcı
-  function sleepCheck(v) {
-    if (!sleep) return;
-    if (sleep.mode === 'time') {
-      if (now() >= sleep.until && sleepFired !== sleep.until && now() - sleep.until < 10 * 60000) {
-        sleepFired = sleep.until;
-        v.pause();
-        toast('Uyku zamanlayıcı: video durduruldu. İyi geceler 🌙', null, null, 10000);
-      }
-    } else if (sleep.mode === 'episode') {
-      const rem = v.duration - v.currentTime;
-      if (isFinite(rem) && v.duration > 60 && rem < 0.8 && !v.paused) {
-        v.pause();
-        sleep = null;
-        chrome.storage.local.remove('sleep').catch(() => {});
-        toast('Uyku zamanlayıcı: bölüm bitti, video durduruldu. İyi geceler 🌙', null, null, 10000);
-      }
-    }
+    else if (now() - endedAt > 1500) { endedAt = now() + 60000; navigating = false; goNext(); }
   }
 
   // ---------------------------------------------------------------- bölüm listesini kaydet
@@ -534,8 +563,8 @@
     if (!v.paused && !v.ended && v.readyState > 2) stats(dt, v);
     resume(v);
     savePos(v);
+    findNext();
     countdown(v);
-    sleepCheck(v);
     capture(false);
     endFallback(v);
     if (t - lastFlush > 15000) flushStats();
@@ -576,7 +605,7 @@
     return { ok: true };
   }
 
-  const CMDS = new Set(['info', 'addList', 'follow', 'sleepEpisode']);
+  const CMDS = new Set(['info', 'addList', 'follow']);
   chrome.runtime.onMessage.addListener((m, sender, send) => {
     // Yalnızca bu eklentinin kendi popup/arka planından gelen, tanınan komutları kabul et.
     if (sender.id !== chrome.runtime.id || sender.tab || !m || typeof m !== 'object' || !CMDS.has(m.cmd)) return;
@@ -584,9 +613,5 @@
     if (m.cmd === 'info') { send(info()); return; }
     if (m.cmd === 'addList') { addCurrent(m.what).then(send, () => send({ ok: false })); return true; }
     if (m.cmd === 'follow') { followCurrent().then(send, () => send({ ok: false })); return true; }
-    if (m.cmd === 'sleepEpisode') {
-      chrome.storage.local.set({ sleep: { mode: 'episode', set: now() } }).then(() => send({ ok: true }));
-      return true;
-    }
   });
 })();

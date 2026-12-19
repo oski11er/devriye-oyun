@@ -60,11 +60,80 @@
     catch (e) { console.warn('[Kesintisiz İzle] kayıt yapılamadı:', e && e.message); return false; }
   }
 
+
+  // ---- bölüm tanıma ----
+  // "Kurtlar Vadisi Pusu 1. Bölüm", "Bölüm 12", "2. Sezon 5. Bölüm", "S01E05", "Episode 7" gibi başlıklardan
+  // dizi adını ve bölüm numarasını çıkarır. Fragman, özet, kamera arkası vb. bölüm sayılmaz.
+  const BAD_RE = /fragman|trailer|teaser|tanıtım|tanitim|özet|ozet|kamera arkası|kamera arkasi|kesit|sahne|klip|#shorts|reaction|tepki|yorum|inceleme|final sahnesi|canlı|canli|bölüm sonu|bolum sonu/i;
+  const trLower = t => String(t || '').replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
+  const fold = t => trLower(t).replace(/\u0307/g, '').replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c');
+  const NOISE = /\b(full ?hd|hd|4k|1080p|720p|tek parça|tek parca|yeni|resmi|official|izle|full|türk dizisi|turk dizisi)\b/g;
+  const EP_PATTERNS = [
+    { re: /(\d{1,2})\s*\.?\s*sezon\s*[,\-–|]?\s*(\d{1,4})\s*\.?\s*b[oö]l[uü]m/i, s: 1, e: 2 },
+    { re: /\bs(\d{1,2})\s*[ .-]?\s*e(\d{1,4})\b/i, s: 1, e: 2 },
+    { re: /(\d{1,4})\s*\.?\s*b[oö]l[uü]m/i, e: 1 },
+    { re: /b[oö]l[uü]m\s*[:#\-–]?\s*(\d{1,4})\b/i, e: 1 },
+    { re: /\b(?:episode|ep\.?)\s*(\d{1,4})\b/i, e: 1 }
+  ];
+  function seriesKey(t) {
+    return fold(t).replace(NOISE, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function parseEpisode(title) {
+    const t = String(title || '');
+    if (!t || BAD_RE.test(t)) return null;
+    for (const p of EP_PATTERNS) {
+      const m = t.match(p.re);
+      if (!m) continue;
+      const ep = parseInt(m[p.e], 10);
+      if (!(ep > 0 && ep < 5000)) continue;
+      const season = p.s ? parseInt(m[p.s], 10) : 0;
+      const before = t.slice(0, m.index), after = t.slice(m.index + m[0].length);
+      // Dizi adı genelde bölüm ifadesinden öncedir; önce boşsa sonrasını kullan.
+      let series = seriesKey(before.replace(/[|\-–:]+\s*$/, ''));
+      if (series.length < 2) series = seriesKey(after.replace(/^\s*[|\-–:]+\s*/, '').split(/[|\-–]/)[0]);
+      if (series.length < 2) continue;
+      return { series, ep, season };
+    }
+    return null;
+  }
+  function sameSeries(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    const A = new Set(a.split(' ')), B = new Set(b.split(' '));
+    const inter = [...A].filter(x => B.has(x)).length;
+    const small = Math.min(A.size, B.size);
+    // Kısa ad uzun adın tamamen içinde (ör. "kurtlar vadisi pusu" ⊂ "kurtlar vadisi pusu atv") veya %75 benzerlik.
+    return (inter === small && small >= 2) || inter / Math.max(A.size, B.size) >= 0.75;
+  }
+  // Adaylar arasından gerçek sonraki bölümü seçer. Bulamazsa null: alakasız bir video asla seçilmez.
+  function pickNextEpisode(cur, candidates, curChannel) {
+    if (!cur) return null;
+    let best = null, bestScore = -1;
+    for (const c of candidates || []) {
+      if (!c || !isVid(c.id)) continue;
+      const p = parseEpisode(c.title);
+      if (!p || !sameSeries(cur.series, p.series)) continue;
+      let ok;
+      if (cur.season && p.season) ok = (p.season === cur.season && p.ep === cur.ep + 1) || (p.season === cur.season + 1 && p.ep === 1 && c.seasonStart);
+      else ok = p.ep === cur.ep + 1 && (!cur.season || !p.season || p.season === cur.season);
+      if (!ok) continue;
+      let score = 10;
+      if (curChannel && c.channel && fold(c.channel) === fold(curChannel)) score += 5;
+      if (p.series === cur.series) score += 3;
+      if (c.source === 'playlist') score += 4;
+      if (score > bestScore) { best = c; bestScore = score; }
+    }
+    return best;
+  }
+
   const KI = {
     DEF_SETTINGS,
     isVid,
     isList,
     cut: str,
+    parseEpisode,
+    sameSeries,
+    pickNextEpisode,
 
     today(d = new Date()) {
       return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());

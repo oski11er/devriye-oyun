@@ -53,28 +53,6 @@ async function renderNow() {
   body.append(acts);
 }
 
-async function renderSleep() {
-  const s = (await chrome.storage.local.get('sleep')).sleep;
-  const active = s && (s.mode === 'episode' || (s.mode === 'time' && s.until > Date.now()));
-  [...$('sleepChips').children].forEach(b => {
-    b.classList.toggle('on', !!active && (b.dataset.s === s.mode || b.dataset.s === String(s.min)));
-  });
-  const st = $('sleepState');
-  st.textContent = '';
-  if (!active) { st.textContent = 'Kapalı'; return; }
-  if (s.mode === 'episode') { st.append('Video, ', make('b', { textContent: 'bu bölüm bitince' }), ' duracak.'); return; }
-  const left = Math.ceil((s.until - Date.now()) / 60000);
-  const at = new Date(s.until).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-  st.append('Video ', make('b', { textContent: at }), '’de duracak (' + left + ' dk kaldı).');
-}
-$('sleepChips').onclick = async e => {
-  const v = e.target.closest('button')?.dataset.s;
-  if (!v) return;
-  if (v === 'off') await chrome.storage.local.remove('sleep');
-  else if (v === 'episode') await chrome.storage.local.set({ sleep: { mode: 'episode', set: Date.now() } });
-  else await chrome.storage.local.set({ sleep: { mode: 'time', min: +v, until: Date.now() + v * 60000 } });
-  renderSleep();
-};
 
 async function renderToggles() {
   const s = await K.settings();
@@ -103,5 +81,5 @@ async function renderCont() {
   });
 }
 
-renderNow(); renderSleep(); renderToggles(); renderCont();
+renderNow(); renderToggles(); renderCont();
 }

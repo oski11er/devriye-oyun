@@ -16,10 +16,9 @@ YouTube'da dizi ve film izleyenler için Chrome eklentisi (Manifest V3). Reklam�
 | ⏭️ | Otomatik atla *(isteğe bağlı)* | YouTube "Reklamı atla"yı gösterdiğinde basar. Varsayılan kapalı. |
 | ▶️ | "Devam ediyor musunuz?" | Uyarıyı onaylar, uzun izlemelerde video durmaz. |
 | 📍 | Kaldığın yerden devam | Son 50 videonun kaldığı saniye; açınca sorar veya otomatik devam eder. |
-| ⏱️ | Sonraki bölüm geri sayımı | Oynatma listesinde bölüm sonunda geri sayım kartı, İptal ile durdurma. |
+| ⏱️ | Akıllı sonraki bölüm | Başlıktan dizi adını ve bölüm numarasını okur (ör. *Kurtlar Vadisi Pusu 1. Bölüm*), aynı dizinin gerçek sonraki bölümünü bulur ve geri sayım kartıyla oraya geçer. Fragman, özet ve alakasız videolar seçilmez; bulunamazsa video durur. |
 | 📺 | Sezon/bölüm ekranı | Takip edilen dizilerin bölümleri: izlendi / yarım / yeni. |
 | 📌 | Listem | Video veya diziyi sonra izlemek için kaydet (`Alt+Shift+L`). |
-| 🌙 | Uyku zamanlayıcı | Bölüm bitince veya 15/30/60 dk sonra durdurur (`Alt+Shift+S`). |
 | 🔔 | Yeni bölüm bildirimi | Takip edilen listeler saatte bir kontrol edilir. |
 | 📊 | İstatistik ve rozetler | Son 7 gün, seri, bitirilen bölüm, oyun rekorları, 6 rozet. |
 | 💻 | Bilgisayarlar arası senkron | Ayarlar, Listem, takipler, kaldığın yerler ve oyun skoru Chrome hesabınla taşınır. |
@@ -90,6 +89,7 @@ Eklenti YouTube'un sayfa yapısını okur. Bir özellik bozulursa YouTube'da sa�
 - Testler jsdom ile YouTube simülasyonunda çalışır; gerçek YouTube'daki A/B testleri farklı davranabilir.
 - Otomatik "Reklamı atla" tıklaması tarayıcı açısından sentetiktir; YouTube bunu yok saymaya başlarsa reklam sessiz şekilde oynamaya devam eder.
 - YouTube "Devam ediyor musunuz?" için sekme odağını da izliyor; bazı durumlarda otomatik onay yetmeyebilir.
+- Sonraki bölüm, başlıkta bölüm numarası olan videolarda çalışır ("1. Bölüm", "Bölüm 12", "2. Sezon 5. Bölüm", "S01E05", "Episode 7"). Numarasız başlıklarda YouTube'un kendi davranışına dokunulmaz.
 - Yeni bölüm bildirimi RSS akışına (son ~15 video) ve liste sayfasındaki bölüm sayısına dayanır; YouTube bunları değiştirirse gecikebilir.
 - YouTube reklamı sunucuda videoya gömerse (server-side ad insertion) reklam sınıfları gelmeyebilir; o durumda reklam özellikleri devreye girmez, diğerleri çalışır.
 - Chrome senkron alanı ~100 KB ile sınırlıdır; ayrıntılı istatistik yalnızca yerel tutulur.

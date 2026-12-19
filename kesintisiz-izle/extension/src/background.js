@@ -143,19 +143,75 @@ let lastCmd = 0;
 chrome.commands.onCommand.addListener(async cmd => {
   if (Date.now() - lastCmd < 800) return; // tuşa basılı tutmaya karşı
   lastCmd = Date.now();
-  if (cmd !== 'add-to-list' && cmd !== 'sleep-episode') return;
+  if (cmd !== 'add-to-list') return;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || !/^https:\/\/www\.youtube\.com\/watch\?/.test(tab.url || '')) return;
-  const msg = cmd === 'add-to-list' ? { cmd: 'addList', what: 'video' } : { cmd: 'sleepEpisode' };
-  chrome.tabs.sendMessage(tab.id, msg).catch(() => {});
+  chrome.tabs.sendMessage(tab.id, { cmd: 'addList', what: 'video' }).catch(() => {});
 });
 
-// Yalnızca eklentinin kendi sayfalarından (panel) gelen komutlar; content script'ten gelenler reddedilir.
+// ---------------------------------------------------------------- sonraki bölümü bul
+// Sayfada bulunamayan sonraki bölüm için YouTube araması yapılır. Çerez gönderilmez,
+// böylece aramalar kullanıcının YouTube geçmişine yazılmaz.
+const nextCache = new Map();
+const lastFind = new Map();
+
+function collectVideos(data) {
+  const out = [];
+  let nodes = 0;
+  (function walk(o, depth) {
+    if (!o || typeof o !== 'object' || depth > 40 || ++nodes > 200000 || out.length >= 60) return;
+    if (Array.isArray(o)) { for (const x of o) walk(x, depth + 1); return; }
+    const vr = o.videoRenderer;
+    if (vr && K.isVid(vr.videoId)) {
+      const title = vr.title?.runs?.map(r => r.text).join('') || vr.title?.simpleText || '';
+      out.push({ id: vr.videoId, title: K.cut(title, 150), channel: K.cut(vr.ownerText?.runs?.[0]?.text, 60) });
+    }
+    const lv = o.lockupViewModel;
+    if (lv && K.isVid(lv.contentId) && /VIDEO/.test(lv.contentType || 'VIDEO')) {
+      const md = lv.metadata?.lockupMetadataViewModel;
+      out.push({ id: lv.contentId, title: K.cut(md?.title?.content, 150), channel: '' });
+    }
+    for (const k in o) if (k !== 'videoRenderer' && k !== 'lockupViewModel') walk(o[k], depth + 1);
+  })(data, 0);
+  return out;
+}
+
+async function findNext(title, channel) {
+  const cur = K.parseEpisode(title);
+  if (!cur) return null;
+  const q = cur.series + ' ' + (cur.season ? cur.season + '. sezon ' : '') + (cur.ep + 1) + '. bölüm';
+  if (nextCache.has(q)) return nextCache.get(q);
+  let found = null;
+  try {
+    const html = await getText('https://www.youtube.com/results?search_query=' + encodeURIComponent(q) + '&hl=tr&gl=TR');
+    const start = html.indexOf('var ytInitialData = ');
+    const end = start >= 0 ? html.indexOf(';</script>', start) : -1;
+    if (start >= 0 && end > start) {
+      const data = JSON.parse(html.slice(start + 'var ytInitialData = '.length, end)); // JSON.parse: kod çalıştırmaz
+      const pick = K.pickNextEpisode(cur, collectVideos(data), channel);
+      if (pick) found = { id: pick.id, title: pick.title };
+    }
+  } catch (e) { found = null; }
+  if (nextCache.size > 200) nextCache.clear();
+  nextCache.set(q, found);
+  return found;
+}
+
+// Mesajlar: panel yalnızca "checkNow", YouTube sekmelerindeki content script yalnızca "findNext" gönderebilir.
 chrome.runtime.onMessage.addListener((m, sender, send) => {
+  if (sender.id !== chrome.runtime.id || !m || typeof m !== 'object') return;
+  const url = typeof sender.url === 'string' ? sender.url : '';
   // Not: panel bir sekmede açıldığı için sender.tab dolu olabilir; ayırt edici olan sender.url'dir.
-  const fromOwnPage = sender.id === chrome.runtime.id &&
-    typeof sender.url === 'string' && sender.url.startsWith(chrome.runtime.getURL(''));
-  if (!fromOwnPage || !m || m.cmd !== 'checkNow') return;
-  checkNew(true).then(() => send({ ok: true }), () => send({ ok: false }));
-  return true;
+  if (m.cmd === 'checkNow' && url.startsWith(chrome.runtime.getURL(''))) {
+    checkNew(true).then(() => send({ ok: true }), () => send({ ok: false }));
+    return true;
+  }
+  if (m.cmd === 'findNext' && sender.tab && url.startsWith('https://www.youtube.com/') &&
+      typeof m.title === 'string' && m.title.length <= 300) {
+    const tabId = sender.tab.id;
+    if (Date.now() - (lastFind.get(tabId) || 0) < 4000) { send(null); return; } // sekme başına hız sınırı
+    lastFind.set(tabId, Date.now());
+    findNext(m.title, typeof m.channel === 'string' ? m.channel.slice(0, 100) : '').then(send, () => send(null));
+    return true;
+  }
 });

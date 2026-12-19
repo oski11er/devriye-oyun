@@ -25,8 +25,7 @@ async function load(file,hash){
  const {w,errs}=await load('popup.html');await new Promise(r=>setTimeout(r,300));
  ok(errs.length===0&&w.document.querySelectorAll('#nowBody button').length===3,'popup actions');
  ok(w.document.querySelectorAll('#cont a').length===1,'popup continue');
- w.document.querySelector('[data-s="30"]').click();await new Promise(r=>setTimeout(r,100));
- ok(localD.sleep&&localD.sleep.mode==='time','sleep set: '+w.document.getElementById('sleepState').textContent);
+ ok(!w.document.getElementById('sleepChips'),'sleep timer removed from popup');
  // feed regex
  const xml='<feed><entry><id>yt:video:AAA</id><yt:videoId>AAA</yt:videoId><yt:channelId>C</yt:channelId><title>Bölüm 5 &amp; Final</title></entry><entry><yt:videoId>BBB</yt:videoId><title>Bölüm 6</title></entry></feed>';
  const items=[...xml.matchAll(/<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<title>([^<]*)<\/title>/g)].map(m=>[m[1],m[2]]);
