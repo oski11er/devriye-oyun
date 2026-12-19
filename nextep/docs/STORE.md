@@ -1,3 +1,9 @@
+# Bağlantılar
+
+- Web sitesi: https://sites.google.com/view/nextep-extension
+- Gizlilik politikası (mağazaya girilecek adres): https://sites.google.com/view/nextep-extension/privacy-policy
+- Destek e-postası: epnext1@gmail.com
+
 # Chrome Web Store metinleri
 
 ## Ad
